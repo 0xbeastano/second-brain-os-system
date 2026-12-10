@@ -1,0 +1,12 @@
+{
+  "active_operations": {
+    "reel_generator": true,
+    "email_outreach": false,
+    "outbound_calls": false,
+    "neural_brain_ui": true
+  },
+  "style_mode": "pretrained",
+  "visual_engine": "hyperframes_30fps",
+  "llm_provider": "offline_grounded",
+  "auto_sync_brain": true
+}

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WYLTH // NEURAL AI OS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%2300F0FF'/></svg>" />
+  <link rel="stylesheet" href="css/jarvis-hud.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="cmd-bar">
+    <div class="cmd-brand">
+      <div class="arc-dot" aria-hidden="true"></div>
+      <div class="cmd-title">WYLTH // NEURAL AI OS</div>
+      <div class="cmd-telemetry" id="cmd-telemetry">BOOTING NEURAL MATRIX...</div>
+    </div>
+
+    <div class="cmd-tabs" role="tablist" aria-label="Primary OS Views">
+      <button type="button" class="cmd-tab" role="tab" id="tab-overview" aria-selected="false">00 // SYSTEM OVERVIEW</button>
+      <button type="button" class="cmd-tab" role="tab" id="tab-core" aria-selected="true">01 // NEURAL CORE</button>
+      <button type="button" class="cmd-tab" role="tab" id="tab-theater" aria-selected="false">02 // REEL THEATER &amp; ARTIFACTS</button>
+    </div>
+  </header>
+
+  <!-- Live Three.js 3D Cortical Brain Backdrop (Visible behind Overview glass & interactive in Core) -->
+  <div id="neural-viewport" class="neural-backdrop" aria-hidden="false"></div>
+
+  <!-- 00 // SYSTEM OVERVIEW -->
+  <section id="panel-overview" class="stage-panel overview-stage" role="tabpanel" aria-labelledby="tab-overview" hidden>
+    <div class="overview-scroll">
+      <div class="overview-container">
+        <!-- Hero Mission Section -->
+        <div class="hero-glass-card">
+          <div class="hero-status-pill">WYLTH AI SECOND BRAIN &amp; AUTONOMOUS REEL OS // V2.0</div>
+          <h1 class="hero-headline">
+            Turn one wealth-tech topic into a <span class="hero-accent">wiki-grounded, word-locked 9:16 reel</span> and interactive 3D knowledge brain.
+          </h1>
+          <p class="hero-sub">
+            Built for <strong>Wylth (by A3 Tech)</strong> on Nate Herk's Four Cs, Karpathy's LLM Wiki, Kallaway's 3-Hook Framework, and The Bike Method—portable across Antigravity and Claude Code.
+          </p>
+
+          <div class="counter-strip" aria-label="Live System Counters">
+            <div class="counter-tile">
+              <div class="counter-val" id="cnt-neurons" data-target="50">0</div>
+              <div class="counter-lbl">Neurons</div>
+            </div>
+            <div class="counter-tile">
+              <div class="counter-val" id="cnt-synapses" data-target="358">0</div>
+              <div class="counter-lbl">Synapses</div>
+            </div>
+            <div class="counter-tile">
+              <div class="counter-val" id="cnt-skills" data-target="18">0</div>
+              <div class="counter-lbl">Agent Skills</div>
+            </div>
+            <div class="counter-tile">
+              <div class="counter-val" id="cnt-engines" data-target="3">0</div>
+              <div class="counter-lbl">Render Engines</div>
+            </div>
+            <div class="counter-tile is-zero">
+              <div class="counter-val" id="cnt-hallucinations" data-target="0">0</div>
+              <div class="counter-lbl">Hallucinations</div>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" id="cta-enter-core" class="cta-primary">[ ENTER 3D NEURAL CORE &rarr; ]</button>
+            <button type="button" id="cta-watch-reels" class="cta-secondary">[ WATCH GENERATED REELS ]</button>
+          </div>
+        </div>
+
+        <!-- Interactive 5-Stage Zero-to-One Pipeline Visualizer -->
+        <section class="glass-block" aria-labelledby="pipeline-heading">
+          <div class="block-head-row">
+            <div>
+              <div class="block-kicker">END-TO-END DETERMINISTIC ARCHITECTURE</div>
+              <h2 id="pipeline-heading" class="block-title">Zero-to-One Pipeline Flow</h2>
+            </div>
+            <button type="button" id="btn-pipeline-autoplay" class="autoplay-btn" aria-pressed="true">[ AUTO-PLAY FLOW: ON ]</button>
+          </div>
+
+          <div class="pipeline-track" role="tablist" aria-label="Pipeline Stages">
+            <button type="button" class="pipe-node" data-stage="0" role="tab" aria-selected="true">
+              <span class="pipe-num">STAGE 01</span>
+              <span class="pipe-name">Portable Setup</span>
+              <span class="pipe-sub">setup.py / /setup</span>
+            </button>
+            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
+            </svg>
+            <button type="button" class="pipe-node" data-stage="1" role="tab" aria-selected="false">
+              <span class="pipe-num">STAGE 02</span>
+              <span class="pipe-name">Topic Trigger</span>
+              <span class="pipe-sub">start.py / /start</span>
+            </button>
+            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
+            </svg>
+            <button type="button" class="pipe-node" data-stage="2" role="tab" aria-selected="false">
+              <span class="pipe-num">STAGE 03</span>
+              <span class="pipe-name">Grounded Wiki Guard</span>
+              <span class="pipe-sub">wiki/ + context/</span>
+            </button>
+            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
+            </svg>
+            <button type="button" class="pipe-node" data-stage="3" role="tab" aria-selected="false">
+              <span class="pipe-num">STAGE 04</span>
+              <span class="pipe-name">3-Hook + Word Sync</span>
+              <span class="pipe-sub">QA + edge-tts lock</span>
+            </button>
+            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
+              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
+            </svg>
+            <button type="button" class="pipe-node" data-stage="4" role="tab" aria-selected="false">
+              <span class="pipe-num">STAGE 05</span>
+              <span class="pipe-name">30fps Render &amp; Sync</span>
+              <span class="pipe-sub">Export/ + brain-data.json</span>
+            </button>
+          </div>
+
+          <!-- Stage Telemetry Inspector Card -->
+          <div id="stage-telemetry-card" class="stage-telemetry-card" aria-live="polite">
+            <div class="st-top">
+              <span id="st-badge" class="st-badge">STAGE 01 // PORTABLE SETUP</span>
+              <span id="st-cluster-tag" class="st-cluster-tag">BACKGROUND 3D LAYER: CONTROL PLANE</span>
+            </div>
+            <p id="st-desc" class="st-desc">Loading stage telemetry...</p>
+            <div class="st-meta-grid">
+              <div class="st-meta-item">
+                <div class="st-meta-k">FILES</div>
+                <div id="st-files" class="st-meta-v"></div>
+              </div>
+              <div class="st-meta-item">
+                <div class="st-meta-k">INPUTS</div>
+                <div id="st-inputs" class="st-meta-v"></div>
+              </div>
+              <div class="st-meta-item">
+                <div class="st-meta-k">OUTPUTS</div>
+                <div id="st-outputs" class="st-meta-v"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-Column Split: Terminal Simulator + Modular Operations Grid -->
+        <div class="overview-split">
+          <!-- Interactive CLI & Slash-Command Terminal Simulator -->
+          <section class="glass-block terminal-card" aria-labelledby="term-heading">
+            <div class="block-head-row" style="margin-bottom:10px;">
+              <div>
+                <div class="block-kicker">PLUG-AND-PLAY CLI WORKFLOWS</div>
+                <h2 id="term-heading" class="block-title">Interactive Terminal Simulator</h2>
+              </div>
+            </div>
+            <div class="term-tabs" role="tablist" aria-label="Terminal Modes">
+              <button type="button" class="term-tab" role="tab" data-term="setup" aria-selected="true">$ python setup.py</button>
+              <button type="button" class="term-tab" role="tab" data-term="start" aria-selected="false">$ python start.py</button>
+              <button type="button" class="term-tab" role="tab" data-term="claude" aria-selected="false">$ claude /start</button>
+            </div>
+            <div class="term-window" role="region" aria-label="Simulated Terminal Output">
+              <div class="term-chrome">
+                <span class="term-dot r"></span>
+                <span class="term-dot y"></span>
+                <span class="term-dot g"></span>
+                <span id="term-caption" class="term-caption">wylth-second-brain — bash</span>
+              </div>
+              <pre id="term-screen" class="term-screen"></pre>
+            </div>
+          </section>
+
+          <!-- Modular AI OS Operations Grid -->
+          <section class="glass-block" aria-labelledby="ops-heading">
+            <div class="block-head-row" style="margin-bottom:12px;">
+              <div>
+                <div class="block-kicker">BRAIN.CONFIG.JSON // MODULES</div>
+                <h2 id="ops-heading" class="block-title">Modular AI OS Operations</h2>
+              </div>
+            </div>
+            <div class="ops-grid">
+              <article class="ops-card is-active">
+                <div class="ops-head">
+                  <span class="ops-status active">[ACTIVE]</span>
+                  <span class="ops-file">modules/reel_engine.py</span>
+                </div>
+                <h3 class="ops-title">Viral Reel Generator</h3>
+                <p class="ops-copy">Topic &rarr; Wiki retrieval &rarr; Kallaway 3-Hook script &rarr; 5-gate QA audit &rarr; concurrent Edge-TTS + 30fps HyperFrames / Remotion render.</p>
+              </article>
+
+              <article class="ops-card is-active">
+                <div class="ops-head">
+                  <span class="ops-status active">[ACTIVE]</span>
+                  <span class="ops-file">site/ + api/ask.js</span>
+                </div>
+                <h3 class="ops-title">3D Neural Knowledge &amp; RAG OS</h3>
+                <p class="ops-copy">Three.js HDR cortical visualizer paired with note-grounded Groq LLM + zero-key local arithmetic engine and 3-Reel Theater.</p>
+              </article>
+
+              <article class="ops-card is-ready">
+                <div class="ops-head">
+                  <span class="ops-status ready">[PLUGIN READY]</span>
+                  <span class="ops-file">modules/mail_agent.py</span>
+                </div>
+                <h3 class="ops-title">Email Outreach Agent</h3>
+                <p class="ops-copy">Clean SMTP / Gmail plugin stub wired into <code>start.py</code> for compliant MFD campaign drafts grounded in Wylth wiki specs.</p>
+              </article>
+
+              <article class="ops-card is-ready">
+                <div class="ops-head">
+                  <span class="ops-status ready">[PLUGIN READY]</span>
+                  <span class="ops-file">modules/voice_agent.py</span>
+                </div>
+                <h3 class="ops-title">Outbound Voice Agent</h3>
+                <p class="ops-copy">Clean Vapi / Twilio interface with Do-Not-Claim pitch builders ready to enable directly in <code>brain.config.json</code>.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 // NEURAL CORE -->
+  <section id="panel-core" class="stage-panel core-overlay-stage" role="tabpanel" aria-labelledby="tab-core">
+    <!-- Left Holographic Control Dock -->
+    <aside class="hud-dock" aria-label="Neural Control Dock">
+      <div>
+        <div class="hud-section-title">
+          <span>Ask Second Brain</span>
+          <span style="color:#64748B;">[ / ]</span>
+        </div>
+        <div class="ai-status-row">
+          <span id="ai-engine-status" class="ai-status-pill is-local">LOCAL RAG ENGINE</span>
+        </div>
+        <div class="ask-row">
+          <input id="ask-input" class="hud-search" type="search" placeholder="Ask wiki, AUM math, LAMF..." aria-label="Ask Second Brain" />
+          <button type="button" id="ask-btn" class="ask-btn">ASK</button>
+        </div>
+        <div class="quick-chips" role="group" aria-label="Quick Demo Queries">
+          <button type="button" class="quick-chip" data-query="Compare Wylth ₹10,000/yr flat pricing vs 0.15% AUM fee on ₹25 Cr AUM">₹25 Cr AUM Fee vs Wylth Math</button>
+          <button type="button" class="quick-chip" data-query="How do Client Churn Predictor and LAMF work together?">How Churn Predictor + LAMF Works</button>
+          <button type="button" class="quick-chip" data-query="Summarize the Four Cs architecture in this Second Brain">Summarize Four Cs Architecture</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="hud-section-title">3D Topology Layout</div>
+        <div class="btn-grid-3" role="group" aria-label="3D Graph Layouts">
+          <button type="button" class="hud-btn layout-btn" data-layout="CORTICAL" aria-pressed="true">
+            <span>CORTICAL BRAIN</span><span style="color:#00F0FF;">01</span>
+          </button>
+          <button type="button" class="hud-btn layout-btn" data-layout="REACTOR" aria-pressed="false">
+            <span>J.A.R.V.I.S. REACTOR</span><span style="color:#FFB020;">02</span>
+          </button>
+          <button type="button" class="hud-btn layout-btn" data-layout="GALAXY" aria-pressed="false">
+            <span>SEMANTIC GALAXY</span><span style="color:#A855F7;">03</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="hud-section-title">Layer Filters</div>
+        <div id="cluster-filters" class="chip-wrap" role="group" aria-label="Filter clusters"></div>
+      </div>
+
+      <div>
+        <div class="hud-section-title">Simulate Neural Firing</div>
+        <div class="btn-grid-3">
+          <button type="button" class="hud-btn trace-btn" data-trace="TRACE_01">
+            <span>TRACE 01 // REEL PIPELINE</span><span style="color:#10B981;">RUN</span>
+          </button>
+          <button type="button" class="hud-btn trace-btn" data-trace="TRACE_02">
+            <span>TRACE 02 // ZERO-HALLUCINATION</span><span style="color:#38BDF8;">RUN</span>
+          </button>
+          <button type="button" class="hud-btn trace-btn" data-trace="TRACE_03">
+            <span>TRACE 03 // BIKE METHOD LOOP</span><span style="color:#FF3B5C;">RUN</span>
+          </button>
+        </div>
+        <div id="trace-log" class="trace-log" style="margin-top:8px;">
+          [SYS] Ready. Click any neuron or launch a pipeline trace.
+        </div>
+      </div>
+
+      <div class="dock-footer">
+        <button type="button" id="btn-orbit" class="hud-btn" aria-pressed="true">
+          <span>ORBIT</span><span>ON</span>
+        </button>
+        <button type="button" id="btn-reset" class="hud-btn">
+          <span>RESET</span><span>CAM</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="hud-status-bar">
+      Drag: Orbit &bull; Scroll: Zoom &bull; Click Neuron: Shockwave &amp; Inspect
+    </div>
+
+    <!-- Right Frosted Glass Inspector Drawer -->
+    <aside id="inspector-drawer" class="inspector-drawer" aria-label="Holographic Node Inspector">
+      <div class="corner-tl"></div>
+      <div class="corner-tr"></div>
+      <div class="corner-bl"></div>
+      <div class="corner-br"></div>
+
+      <div class="drawer-head">
+        <div>
+          <span id="drawer-badge" class="drawer-badge">LAYER</span>
+          <h2 id="drawer-title" class="drawer-title">Select Neuron</h2>
+          <div id="drawer-path" class="drawer-path"></div>
+        </div>
+        <button type="button" id="drawer-close" class="close-btn" aria-label="Close inspector">&times;</button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div id="query-answer-box" class="query-answer-card" hidden></div>
+        <div id="drawer-stats" style="font-family:var(--mono);font-size:11px;color:#94A3B8;"></div>
+        <div class="synapse-group-title">Outgoing Synapses</div>
+        <div id="syn-outgoing" class="synapse-wrap"></div>
+        <div class="synapse-group-title">Incoming Synapses</div>
+        <div id="syn-incoming" class="synapse-wrap"></div>
+        <div id="drawer-md" class="md-body"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 02 // REEL THEATER & ARTIFACTS -->
+  <section id="panel-theater" class="stage-panel theater-overlay-stage" role="tabpanel" aria-labelledby="tab-theater" hidden>
+    <div class="theater-scroll">
+      <div class="theater-container">
+        <div id="four-cs-grid" class="cs-grid"></div>
+
+        <div class="theater-split">
+          <div class="reel-bezel">
+            <div class="artifact-tablist" role="tablist" aria-label="Reel Version" style="width:100%;padding:0 4px;flex-wrap:wrap;gap:2px;">
+              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v7" aria-selected="true" style="padding:10px 10px;font-size:11px;">V7 // Word-Synced + Lenis V3</button>
+              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v5" aria-selected="false" style="padding:10px 10px;font-size:11px;">V5 // Live Graphs + Three.js</button>
+              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v6" aria-selected="false" style="padding:10px 10px;font-size:11px;">V6 // Editorial 3D Tactile</button>
+              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v4" aria-selected="false" style="padding:10px 10px;font-size:11px;">V4 // HyperFrames 30fps (Beat Big Firms)</button>
+              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v1" aria-selected="false" style="padding:10px 10px;font-size:11px;">V1 // Apple Studio OS</button>
+              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v3" aria-selected="false" style="padding:10px 10px;font-size:11px;">V3 // Spatial-Glass 3D</button>
+            </div>
+            <div class="reel-screen">
+              <video id="reel-video" controls playsinline preload="metadata" poster="assets/poster-v3-sync.jpg" src="assets/wylth-stop-redemptions-v3.mp4"></video>
+            </div>
+            <div>
+              <div id="video-title" style="font-size:15px;font-weight:760;">Stop Client Redemptions &amp; Grow SIPs (Word-Synced + Lenis Scroll V3)</div>
+              <div id="video-specs" style="font-family:var(--mono);font-size:11px;color:#94A3B8;margin-top:4px;">Loading telemetry...</div>
+            </div>
+          </div>
+
+          <div class="artifact-pane">
+            <div class="artifact-tablist" role="tablist" aria-label="Artifact Documents">
+              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-how-wylth-ai-helps-mfds-stop-client-redemptions-and-grow-sips-obsidian_jarvis.md" aria-selected="true">reel-live-graphs.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/qa-how-wylth-ai-helps-mfds-stop-client-redemptions-and-grow-sips-obsidian_jarvis.md" aria-selected="false">qa-live-graphs.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-editorial-3d-roi.md" aria-selected="false">reel-editorial-3d-roi.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-beat-big-firms.md" aria-selected="false">reel-beat-big-firms.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/qa-beat-big-firms.md" aria-selected="false">qa-beat-big-firms.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-churn-aum-v3.md" aria-selected="false">reel-churn-v3.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-final.md" aria-selected="false">reel-final.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="MASTER-SYSTEM-PLANNER.md" aria-selected="false">MASTER-SYSTEM-PLANNER.md</button>
+              <button type="button" class="artifact-tab" role="tab" data-doc="prompts/prompt-log.md" aria-selected="false">prompt-log.md</button>
+            </div>
+            <div class="artifact-body">
+              <div id="artifact-md" class="md-body" role="tabpanel" tabindex="0" style="border-top:none;margin-top:0;padding-top:0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/hud-controller.js"></script>
+</body>
+</html>

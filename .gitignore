@@ -1,0 +1,39 @@
+# Environments & Secrets
+.venv/
+.env
+.env.*
+brain.config.json
+
+# Build Caches & Dependencies
+node_modules/
+__pycache__/
+*.pyc
+build/
+_tmp*/
+remotion-studio/out/
+remotion-studio/.remotion/
+
+# Extracted Reference Frames & HyperFrames Artifacts
+work/ref-frames/
+work/audio/
+work/reel/.hyperframes/
+work/reel/assets/audio/
+work/reel/assets/broll/
+work/audit-v2-frames/
+
+# Heavy Media & Local Staging Folders (Keep Repo Lightweight < 25MB/file)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.zip
+Export/
+Raw Footage/
+FINAL-SUBMIT/
+submission-package/
+Wylth-Motion/
+Viral Reel Studio/
+motion-skill-ref-vid/
+Final Outputs/
+remotion-studio/
