@@ -48,7 +48,8 @@ Run `build_hyperframes_reel.py` to generate `work/reel/index.html` (`1080x1920`,
 
 **Bike Method Visual & Sync Rules (Mandatory):**
 - **Strict Semantic Beat-to-Visual Matching:** Never assign visuals by beat number—match spoken keywords (`drain/redemption` -> `aum_leak_hook`, `0-100/churn` -> `laser_scan`/`odometer_ring`, `LAMF/compounding` -> `compounding_dual`, `pitch deck/WhatsApp` -> `pitch_whatsapp`, `BSE/NSE/MFU cart` -> `slot_cart`, `10,000/AUM fee` -> `obsidian_price` with `28px+` emerald floor bar, `own brand/white-label` -> `whitelabel_brand`).
-- **Strict Caption Safe-Zone Margin (`y <= 1300px`):** Clamp `.safe-stage` (`top: 225px; height: 1055px; max-height: 1065px`) so all foreground cards, gauges, and bars finish >=130px above captions (`top: 1430px`).
+- **Strict Caption Safe-Zone & Centered Layout (`top: 288px`, Captions `bottom: 520px`):** Place `.safe-stage` at `left: 80px; top: 288px; width: 920px; height: 1000px` (`H1 58px` `@~340px`, primary `#131822` cards `@46%Y` with `34px` titles and `28px` body), and fix `.cap-wrap` at `bottom: 520px; left: 80px; right: 130px` (`72%Y`, `46px` `Inter 600` `#F4F6FA` on `rgba(19,24,34,0.88)`, active word `#C8A96A` `scale: 1.06`, `opacity: 1` locked for full chunk duration).
+- **Obsidian Private Wealth Institutional Tokens (`P1_RECOMMENDED`):** Default `obsidian_jarvis` to `#0B0E14` canvas, `#131822` / `#1A2130` single-polarity dark surfaces (`1px solid rgba(255,255,255,0.08)`, `borderAccent: rgba(200,169,106,0.35)`), `#C8A96A` Warm Gold primary accents + pricing (`~₹10,000/yr`), `#3B82F6` secondary, and WCAG-safe semantics (`#4ADE80` / `#FBBF24` / `#FCA5A5`). Always enforce `perspective: 1200px` `rotateX(10deg -> 0)` `18f` (`0.60s` `expo.out`) card arrivals + `scale: 1.0 -> 1.035` push-in drift, S1 pre-drawn `30% -> 100%` hook curve without corner-handle wireframes, S3/S7 scroll clamped (`<= 76px`), S5 chat gradient alpha mask, S6 positioning text `@y780px -> -360px`, and early `~f900` CTA trigger.
 - **Instant Scramble Resolve (`<= 0.35s`):** `rbDecryptedText` must resolve completely inside the first `0.35s` of a beat so KPIs and headlines never freeze mid-scramble.
 - **Subtle Edge-Only 3D Depth (`opacity <= 0.14`):** `threeStageInit` renders outer HUD rings near top/bottom edges only—never a solid center sphere/icosahedron behind text or cards.
 - **CTA Hold Buffer (`+0.60s+`):** Final beat (`cta_search` or `whitelabel_brand` CTA) holds without fading to black and animates typing/cursor click clearly.
@@ -94,24 +95,24 @@ Run `build_hyperframes_reel.py` to generate `work/reel/index.html` (`1080x1920`,
 * { margin: 0; padding: 0; box-sizing: border-box; }
 #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Inter', sans-serif; }
 .bg-studio { position: absolute; inset: 0; background: #FFFFFF; }
-.bg-dark   { position: absolute; inset: 0; background: #02040A; }
+.bg-dark   { position: absolute; inset: 0; background: #0B0E14; }
 .glow-tr   {
   position: absolute; right: -180px; top: -120px; width: 780px; height: 780px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(59,130,246,0.30) 0%, rgba(96,165,250,0.08) 50%, rgba(255,255,255,0) 72%);
+  background: radial-gradient(circle, rgba(200,169,106,0.10) 0%, rgba(59,130,246,0.04) 50%, rgba(0,0,0,0) 72%);
   filter: blur(42px); pointer-events: none;
 }
 .glow-horizon {
   position: absolute; left: 140px; bottom: -220px; width: 800px; height: 540px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(37,99,235,0.52) 0%, rgba(59,130,246,0.18) 45%, rgba(0,0,0,0) 72%);
+  background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, rgba(200,169,106,0.06) 45%, rgba(0,0,0,0) 72%);
   filter: blur(48px); pointer-events: none;
 }
 .safe-stage {
-  position: absolute; left: 90px; top: 225px; width: 900px; height: 1055px; max-height: 1065px;
-  display: flex; flex-direction: column; align-items: center;
+  position: absolute; left: 80px; top: 288px; width: 920px; height: 1000px; max-height: 1020px;
+  display: flex; flex-direction: column; align-items: center; perspective: 1200px; transform-style: preserve-3d;
 }
 .ui-window {
-  background: #FFFFFF; border-radius: 28px; width: 860px;
-  box-shadow: 0 34px 90px rgba(15, 23, 42, 0.14);
+  background: #131822; border-radius: 28px; width: 920px; border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
 }
 ```
 
@@ -155,9 +156,9 @@ tl.fromTo(".scan-beam", { y: 0, opacity: 0 }, { opacity: 1, duration: 0.12 }, CU
 ```
 
 #### 4. Active-Word Caption Overlay (`captions.html`)
-- Display one `.cap-group` at a time inside a centered non-clipped wrapper (`width: 100%; left: 0; top: 1430px; text-align: center`).
-- Highlight each spoken word using `[w.start, w.end]` from `work/timings.json` (`#34D399` text color / `scale: 1.04`).
-- Hard-hide completed groups (`tl.set(group, { opacity: 0, visibility: "hidden" }, group.endSec)`).
+- Display one `.cap-group` at a time inside `.cap-wrap` (`left: 80px; right: 130px; bottom: 520px`, `Inter 46px 600` on `rgba(19,24,34,0.88)` with `1px solid rgba(255,255,255,0.08)` and `opacity: 1` locked for the entire chunk duration).
+- Highlight each spoken word using `[w.start, w.end]` from `work/timings.json` (`#C8A96A` gold / `scale: 1.06` over `4f` `ease-out`).
+- Hard-hide completed groups cleanly at `en` (`tl.set(group, { opacity: 0, visibility: "hidden" }, en)`).
 
 ---
 

@@ -81,3 +81,13 @@ Synthesized via `ffmpeg` (`fps=2` contact sheets + scene-cut detection) and `whi
 
 - **BANNED:** Stacked `1px` bordered dark boxes, boxy dashboard wireframes, or static `#060B19` cyberpunk grids.
 - **ENFORCED:** Generous studio negative space, kinetic typography straight on the canvas, full-bleed dark/gradient polarity contrast cuts, and **borderless floating UI device/window frames** (`border-radius: 26px–32px`, wide layered drop shadows `0 34px 90px rgba(15, 23, 42, 0.14)`).
+
+---
+
+## 7. Obsidian Private Wealth Design System (`P1_RECOMMENDED`) & Reels Safe-Zone Spec
+
+Codified from `WYLTH_REEL_AUDIT_SPEC_V1` (`Obsidian Private Wealth`) as the institutional fintech default for `obsidian_jarvis`:
+- **Single-Polarity Dark Tokens (60-30-10):** `bgCanvas: #0B0E14`, subtle washes (`rgba(200,169,106,0.10)` + `rgba(59,130,246,0.08)`), `surfaceCard: #131822`, `surfaceCardElev: #1A2130`, `borderSubtle: 1px solid rgba(255,255,255,0.08)`, `borderAccent: 1px solid rgba(200,169,106,0.35)`, `textPrimary: #F4F6FA` (`18.2:1`), `textSecondary: #94A3B8` (`6.8:1`), primary brand accent `#C8A96A` (Institutional Warm Gold — highlights, active captions, CTA, and `~₹10,000/yr` fee), secondary `#3B82F6`, semantic WCAG-safe status (`ok: #4ADE80` on `rgba(34,197,94,0.14)`, `warn: #FBBF24` on `#131822`, `err: #FCA5A5` on `rgba(239,68,68,0.14)`). Zero `#FFFFFF` card flashes or `#D9F93B` chartreuse clichés on dark scenes.
+- **Typography & `tabular-nums`:** `Plus Jakarta Sans` (`700` H1 `58px`, `lh 1.12`, `-0.025em`), `Inter` (`500`/`600`, captions `46px`, body `>= 28px`, titles `34px`), `JetBrains Mono` (`700` metrics `84px` with `font-variant-numeric: tabular-nums`), Eyebrow `24px` (`600`, `0.14em`), `Mukta` `₹` fallback.
+- **Centered Layout & Captions (`bottom: 520px`):** Headlines centered near `y ~ 340px`, cards `920px` wide (`border-radius: 28px; padding: 34px–40px`) centered near `46%Y`, and `.cap-pill` fixed at `bottom: 520px; left: 80px; right: 130px` (`rgba(19,24,34,0.88)`, `1px solid rgba(255,255,255,0.08)`, `opacity: 1` locked for full chunk duration, active `#C8A96A` `scale: 1.06`).
+- **3D Perspective & Scene Rhythm:** Card entries animate `rotateX(10deg) translateY(50px) scale(0.94) -> 0deg, 0, 1` over `18f` (`0.60s` `expo.out`), continuous `#root` `1.0 -> 1.035` push-in drift, S1 hook curve pre-drawn `30% -> 100%` at `f0` (unboxed H1), S3/S7 scroll clamped (`max 64–76px`), S5 chat alpha-masked, S6 headline centered `@y780px` sliding `-360px` at pricing entry, and S7 CTA firing early around `f900`.

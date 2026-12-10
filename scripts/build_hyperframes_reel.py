@@ -48,22 +48,34 @@ TEMPLATE_THEMES = {
         "border": "1px solid rgba(15,23,42,0.06)",
     },
     "obsidian_jarvis": {
+        "id": "obsidian_jarvis",
         "is_dark": True,
-        "canvas_bg": "#02040A",
-        "surface_bg": "rgba(10, 18, 36, 0.88)",
-        "surface_alt": "rgba(15, 23, 42, 0.82)",
-        "text_main": "#F8FAFC",
+        "is_obsidian_wealth": True,
+        "canvas_bg": "#0B0E14",
+        "surface_bg": "#131822",
+        "surface_alt": "#1A2130",
+        "text_main": "#F4F6FA",
         "text_sub": "#94A3B8",
-        "accent": "#00F0FF",
-        "accent_2": "#FFB020",
-        "glow_a": "rgba(0,240,255,0.28)",
-        "glow_b": "rgba(255,176,32,0.16)",
-        "cap_bg": "rgba(6, 14, 30, 0.92)",
-        "cap_text": "#FFFFFF",
-        "cap_active": "#00F0FF",
+        "accent": "#C8A96A",
+        "accent_2": "#3B82F6",
+        "marker": "#C8A96A",
+        "hot": "#EF4444",
+        "ok": "#22C55E",
+        "ok_text": "#4ADE80",
+        "ok_bg": "rgba(34,197,94,0.14)",
+        "err": "#EF4444",
+        "err_text": "#FCA5A5",
+        "err_bg": "rgba(239,68,68,0.14)",
+        "warn": "#FBBF24",
+        "glow_a": "rgba(200,169,106,0.10)",
+        "glow_b": "rgba(59,130,246,0.08)",
+        "cap_bg": "rgba(19, 24, 34, 0.88)",
+        "cap_text": "#F4F6FA",
+        "cap_active": "#C8A96A",
         "tracking": "-0.025em",
         "perspective": "1200px",
-        "border": "1px solid rgba(0,240,255,0.28)",
+        "border": "1px solid rgba(255,255,255,0.08)",
+        "border_accent": "1px solid rgba(200,169,106,0.35)",
     },
     "spatial_glass_3d": {
         "is_dark": False,
@@ -167,11 +179,24 @@ def build_shared_css(theme: dict) -> str:
     marker_col = theme.get("marker", "#34D399")
     hot_col = theme.get("hot", "#FF3B2F")
     is_ed = bool(theme.get("is_editorial", False))
-    card_shadow = css_slab(14) if is_ed else "0 32px 84px rgba(15, 23, 42, 0.16), 0 8px 24px rgba(37, 99, 235, 0.10)"
+    is_obs = bool(theme.get("is_obsidian_wealth", False))
+    card_shadow = (
+        css_slab(14)
+        if is_ed
+        else (
+            "0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)"
+            if is_obs
+            else "0 32px 84px rgba(15, 23, 42, 0.16), 0 8px 24px rgba(37, 99, 235, 0.10)"
+        )
+    )
     head_extrude = css_extrude(6, theme.get("side", "#CFC7B8")) if is_ed else "none"
-    display_font = "'Bricolage Grotesque', 'Inter', 'Mukta', sans-serif" if is_ed else "'Inter', 'Mukta', sans-serif"
+    display_font = (
+        "'Bricolage Grotesque', 'Inter', 'Mukta', sans-serif"
+        if is_ed
+        else ("'Plus Jakarta Sans', 'Inter', 'Mukta', sans-serif" if is_obs else "'Inter', 'Mukta', sans-serif")
+    )
     return f"""
-  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
   :root {{
     --canvas-bg: {theme['canvas_bg']};
     --surface-bg: {theme['surface_bg']};
@@ -197,6 +222,7 @@ def build_shared_css(theme: dict) -> str:
     overflow: hidden;
     font-family: {display_font};
     perspective: var(--persp);
+    transform-style: preserve-3d;
   }}
   .bg-studio {{
     position: absolute;
@@ -207,7 +233,7 @@ def build_shared_css(theme: dict) -> str:
   .bg-dark {{
     position: absolute;
     inset: 0;
-    background: #02040A;
+    background: var(--canvas-bg);
     overflow: hidden;
   }}
   .glow-tr {{
@@ -217,7 +243,7 @@ def build_shared_css(theme: dict) -> str:
     width: 780px;
     height: 780px;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--glow-a) 0%, rgba(96,165,250,0.06) 50%, rgba(0,0,0,0) 72%);
+    background: radial-gradient(circle, var(--glow-a) 0%, rgba(96,165,250,0.04) 50%, rgba(0,0,0,0) 72%);
     filter: blur(42px);
     pointer-events: none;
   }}
@@ -228,7 +254,7 @@ def build_shared_css(theme: dict) -> str:
     width: 780px;
     height: 780px;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--glow-b) 0%, rgba(59,130,246,0.08) 48%, rgba(0,0,0,0) 72%);
+    background: radial-gradient(circle, var(--glow-b) 0%, rgba(59,130,246,0.05) 48%, rgba(0,0,0,0) 72%);
     filter: blur(42px);
     pointer-events: none;
   }}
@@ -239,7 +265,7 @@ def build_shared_css(theme: dict) -> str:
     width: 800px;
     height: 540px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(37,99,235,0.52) 0%, rgba(59,130,246,0.18) 45%, rgba(0,0,0,0) 72%);
+    background: radial-gradient(circle, {'rgba(59,130,246,0.12) 0%, rgba(200,169,106,0.06) 45%, rgba(0,0,0,0) 72%' if is_obs else 'rgba(37,99,235,0.52) 0%, rgba(59,130,246,0.18) 45%, rgba(0,0,0,0) 72%'});
     filter: blur(48px);
     pointer-events: none;
   }}
@@ -251,40 +277,41 @@ def build_shared_css(theme: dict) -> str:
   }}
   .safe-stage {{
     position: absolute;
-    left: 90px;
-    top: 225px;
-    width: 900px;
-    height: 1055px;
-    max-height: 1065px;
+    left: 80px;
+    top: 288px;
+    width: 920px;
+    height: 1000px;
+    max-height: 1020px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    perspective: 1200px;
     transform-style: preserve-3d;
   }}
   .kicker {{
     font-family: 'JetBrains Mono', 'Mukta', monospace;
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 0.10em;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     text-align: center;
   }}
   .headline {{
     font-family: {display_font};
     font-size: 58px;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: var(--track);
-    line-height: 1.07;
+    line-height: 1.12;
     color: var(--text-main);
     text-shadow: {head_extrude};
     text-align: center;
     margin-bottom: 28px;
   }}
-  .headline-dark {{ color: #FFFFFF; text-shadow: none; }}
+  .headline-dark {{ color: #F4F6FA; text-shadow: none; }}
   .accent-blue {{ color: var(--accent); }}
-  .accent-green {{ color: var(--accent-2); }}
+  .accent-green {{ color: {'var(--accent)' if is_obs else 'var(--accent-2)'}; }}
   .accent-red {{ color: #EF4444; }}
   .hl-wrap {{
     position: relative;
@@ -409,7 +436,7 @@ def wrap_scene(comp_id: str, style: str, body: str, script: str, theme: dict | N
         const _rootEl = document.querySelector("#{comp_id} #root") || document.getElementById("root");
         const _driftDur = Math.max(tl.duration(), 2.8);
         if (_rootEl) {{
-          tl.fromTo(_rootEl, {{ scale: 1.00 }}, {{ scale: 1.032, duration: _driftDur, ease: "none", transformOrigin: "50% 42%" }}, 0.0);
+          tl.fromTo(_rootEl, {{ scale: 1.00 }}, {{ scale: 1.035, duration: _driftDur, ease: "none", transformOrigin: "50% 42%" }}, 0.0);
         }}
       }}
     """
@@ -990,41 +1017,52 @@ def tpl_counter_app(beat: dict, theme: dict | None = None, broll_src: str | None
 
 
 def tpl_obsidian_price(beat: dict, theme: dict | None = None, broll_src: str | None = None) -> str:
-    th = theme or TEMPLATE_THEMES["apple_studio"]
+    th = theme or TEMPLATE_THEMES["obsidian_jarvis"]
     comp_id = beat["id"]
     dur = float(beat["durationSec"])
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     t_yours = find_any_word_start(beat, ("clients", "yours"), 1.65)
     t_price = find_any_word_start(beat, ("about", "ten", "thousand"), min(3.4, dur * 0.56))
-    style = """
-      .b7-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 22px; height: 100%; }
-      .b7-line { font-size: 62px; font-weight: 900; letter-spacing: -0.04em; color: #FFFFFF; line-height: 1.10; text-align: center; }
-      .b7-hide { opacity: 0; }
-      .b7-price { font-size: 86px; font-weight: 900; letter-spacing: -0.04em; color: #34D399; text-align: center; margin-top: 14px; opacity: 0; }
-      .b7-sub { font-size: 28px; font-weight: 700; color: #94A3B8; text-align: center; margin-top: 8px; opacity: 0; }
+    t_l2 = max(0.85, min(dur - 2.35, t_yours - 0.15))
+    t_pr = max(t_l2 + 0.70, min(dur - 1.35, t_price - 0.08))
+    style = f"""
+      .b7-wrap {{ position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 28px; height: 100%; }}
+      .b7-stack {{ display: flex; flex-direction: column; align-items: center; margin-top: {'360px' if is_obs else '0px'}; }}
+      .b7-line {{ font-size: {'68px' if is_obs else '62px'}; font-weight: 700; letter-spacing: -0.025em; color: #F4F6FA; line-height: 1.12; text-align: center; }}
+      .b7-hide {{ opacity: 0; }}
+      .b7-price-block {{ position: absolute; left: 0; right: 0; top: {'250px' if is_obs else '190px'}; display: flex; flex-direction: column; align-items: center; }}
+      .b7-price {{ font-family: 'JetBrains Mono', 'Inter', 'Mukta', sans-serif; font-variant-numeric: tabular-nums; font-size: 84px; font-weight: 700; letter-spacing: -0.03em; color: {'#C8A96A' if is_obs else '#34D399'}; text-align: center; opacity: 0; }}
+      .b7-sub {{ font-size: 28px; font-weight: 600; color: #94A3B8; text-align: center; margin-top: 8px; opacity: 0; }}
     """
     body = f"""
     <div class="bg-dark">
+      <div class="glow-tr" data-layout-allow-overflow></div>
       <div class="glow-horizon" data-layout-allow-overflow></div>
-      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.14;" data-layout-ignore></canvas>
-      <div class="safe-stage b7-wrap">
-        <div id="{comp_id}-l1" class="b7-line">The platform is <span class="accent-blue">ours.</span></div>
-        <div id="{comp_id}-l2" class="b7-line b7-hide">The clients are <span class="accent-green">yours.</span></div>
-        <div id="{comp_id}-pr" class="b7-price">~&#8377;10,000</div>
-        <div id="{comp_id}-sub" class="b7-sub">Per year flat • Not AUM-linked</div>
-        <div id="{comp_id}-feebar" style="width:760px;margin-top:18px;"></div>
+      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.12;" data-layout-ignore></canvas>
+      <div id="{comp_id}-wrap" class="safe-stage b7-wrap">
+        <div id="{comp_id}-stack" class="b7-stack">
+          <div id="{comp_id}-l1" class="b7-line">The platform is <span class="accent-blue">ours.</span></div>
+          <div id="{comp_id}-l2" class="b7-line b7-hide">The clients are <span style="color:#3B82F6;">yours.</span></div>
+        </div>
+        <div class="b7-price-block">
+          <div id="{comp_id}-pr" class="b7-price">~&#8377;10,000</div>
+          <div id="{comp_id}-sub" class="b7-sub">Per year flat • Not AUM-linked</div>
+          <div id="{comp_id}-feebar" style="width:920px;margin-top:22px;"></div>
+        </div>
       </div>
     </div>
     """
-    t_l2 = max(0.85, min(dur - 2.2, t_yours - 0.15))
-    t_pr = max(t_l2 + 0.65, min(dur - 1.25, t_price - 0.08))
+    stack_shift = f"tl.to('#{comp_id}-stack', {{ y: -360, scale: 0.86, duration: 0.56, ease: 'expo.out' }}, {max(2.0, t_pr - 0.14):.2f});" if is_obs else ""
     script = f"""
-      tl.fromTo("#{comp_id}-l1", {{ opacity: 0, y: 26, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power4.out" }}, 0.06);
-      tl.fromTo("#{comp_id}-l2", {{ opacity: 0, y: 26, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power4.out", immediateRender: false }}, {t_l2:.2f});
-      tl.fromTo(["#{comp_id}-pr","#{comp_id}-sub"], {{ opacity: 0, y: 28, scale: 0.90 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, stagger: 0.10, ease: "back.out(1.3)", immediateRender: false }}, {t_pr:.2f});
+      tl.fromTo("#{comp_id}-l1", {{ opacity: 0, y: 26, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }}, 0.06);
+      tl.fromTo("#{comp_id}-l2", {{ opacity: 0, y: 26, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out", immediateRender: false }}, {t_l2:.2f});
+      {stack_shift}
+      tl.fromTo(["#{comp_id}-pr","#{comp_id}-sub"], {{ opacity: 0, y: 28, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.48, stagger: 0.10, ease: "expo.out", immediateRender: false }}, {t_pr:.2f});
       if (window.MotionSuperpowers) {{
-        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0x10b981, coreColor: 0x2563eb, haloColor: 0x38bdf8 }});
-        window.MotionSuperpowers.animFeeBarChart("#{comp_id}-feebar", tl, {max(1.2, t_pr - 0.10):.2f}, {{ dark: true }});
+        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0xc8a96a, coreColor: 0x3b82f6, haloColor: 0x94a3b8 }});
+        window.MotionSuperpowers.animFeeBarChart("#{comp_id}-feebar", tl, {max(1.2, t_pr - 0.04):.2f}, {{ dark: true }});
       }}
+      tl.to("#{comp_id}-wrap", {{ opacity: 0, duration: 0.20, ease: "power2.out" }}, {max(0.5, dur - 0.22):.2f});
     """
     return wrap_scene(comp_id, style, body, script, th)
 
@@ -1206,70 +1244,65 @@ def tpl_construction_grid(beat: dict, theme: dict, broll_src: str | None = None)
     is_drain = any(k in f"{beat.get('spoken','')} {beat.get('onScreen','')}".lower() for k in ("drain", "silent", "losing", "leak", "redemption"))
     title_html = format_headline_accent(beat["onScreen"] or "Wylth Wealth OS", "accent-red" if is_drain else "accent-blue", th)
     is_dark = bool(th.get("is_dark"))
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     kicker_txt = "SILENT AUM LEAK ALERT" if is_drain else "PRECISION WEALTH ARCHITECTURE"
-    kicker_col = "#F87171" if is_drain else ("#00F0FF" if is_dark else "var(--accent)")
+    kicker_col = "#C8A96A" if is_obs else ("#F87171" if is_drain else ("#00F0FF" if is_dark else "var(--accent)"))
     graph_fn = "animAumLeakGraph" if is_drain else "animCompoundingGraph"
+    card_shadow = "0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 34px 86px rgba(15,23,42,0.16)"
     style = f"""
       .cg-frame {{
         position: relative;
-        width: 840px;
-        padding: 22px 24px;
-        border: 1.5px dashed rgba(59,130,246,0.45);
-        border-radius: 14px;
+        width: 920px;
+        padding: 12px 16px;
         margin-bottom: 24px;
       }}
-      .cg-h {{ position: absolute; width: 12px; height: 12px; background: var(--accent); border-radius: 2px; }}
       .cg-nano-wrap {{
         position: relative;
-        width: 840px;
-        height: 410px;
-        border-radius: 30px;
+        width: 920px;
+        height: 520px;
+        border-radius: 28px;
         background: var(--surface-bg);
+        border: {th.get('border', '1px solid rgba(255,255,255,0.08)')};
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 34px 86px rgba(15,23,42,0.16);
+        box-shadow: {card_shadow};
         overflow: hidden;
       }}
     """
     body = f"""
     <div class="{'bg-dark' if is_dark else 'bg-studio'}">
       {bg_backdrop_html(theme, broll_src, comp_id)}
-      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.14;" data-layout-ignore></canvas>
-      <div class="safe-stage">
+      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.12;" data-layout-ignore></canvas>
+      <div id="{comp_id}-stage" class="safe-stage">
         <div id="{comp_id}-kicker" class="kicker" style="color:{kicker_col};">{kicker_txt}</div>
         <div id="{comp_id}-frame" class="cg-frame">
-          <div class="cg-h" style="top:-6px;left:-6px"></div>
-          <div class="cg-h" style="top:-6px;right:-6px"></div>
-          <div class="cg-h" style="bottom:-6px;left:-6px"></div>
-          <div class="cg-h" style="bottom:-6px;right:-6px"></div>
           <h1 class="headline {'headline-dark' if is_dark else ''}" style="margin-bottom:0;">{title_html}</h1>
         </div>
-        <div id="{comp_id}-card" class="cg-nano-wrap" style="padding:18px 22px;">
+        <div id="{comp_id}-card" class="cg-nano-wrap" style="padding:28px 32px;">
           <svg id="{comp_id}-comp" style="width:100%;height:100%;display:block;" data-layout-ignore></svg>
         </div>
       </div>
     </div>
     """
-    t_draw_start = find_any_word_start(beat, ("sips", "while", "silent"), 0.55)
-    t_p1 = find_any_word_start(beat, ("redemptions", "exit"), max(t_draw_start + 0.55, 1.75))
-    t_p2 = find_any_word_start(beat, ("drain", "bleed", "existing"), max(t_p1 + 0.45, 2.40))
-    t_p3 = find_any_word_start(beat, ("aum", "leak"), max(t_p2 + 0.45, dur - 0.80))
-    curve_dur = max(1.6, min(dur - 0.55, t_p3 - t_draw_start + 0.28))
+    t_p1 = find_any_word_start(beat, ("chasing", "while"), 0.10)
+    t_p2 = find_any_word_start(beat, ("redemptions", "drain"), max(0.85, 1.45))
+    t_p3 = find_any_word_start(beat, ("aum", "existing"), max(t_p2 + 0.45, dur - 0.85))
+    curve_dur = 2.50 if is_obs else max(1.6, min(dur - 0.55, t_p3 + 0.25))
     graph_opts = (
-        f"{{ dark: {'true' if is_dark else 'false'}, duration: {curve_dur:.2f}, pinTimes: [{t_p1:.2f}, {t_p2:.2f}, {t_p3:.2f}] }}"
+        f"{{ dark: {'true' if is_dark else 'false'}, preDrawFrac: 0.30, duration: {curve_dur:.2f}, pinTimes: [{t_p1:.2f}, {t_p2:.2f}, {t_p3:.2f}] }}"
         if is_drain
         else f"{{ dark: {'true' if is_dark else 'false'}, duration: {max(1.8, dur - 0.90):.2f} }}"
     )
     script = f"""
-      tl.fromTo("#{comp_id}-frame", {{ opacity: 1, scale: 1.06, y: 10 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "expo.out" }}, 0.0);
-      tl.fromTo("#{comp_id}-card", {{ opacity: 0, y: 46, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.46, ease: "power4.out" }}, 0.16);
+      tl.fromTo("#{comp_id}-frame", {{ opacity: 1, scale: 1.03, y: 8 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.40, ease: "expo.out" }}, 0.0);
+      tl.fromTo("#{comp_id}-card", {{ opacity: 0.95, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out" }}, 0.0);
       if (window.MotionSuperpowers) {{
-        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: {'0xef4444' if is_drain else '0x3b82f6'}, coreColor: 0x2563eb, haloColor: 0x60a5fa }});
-        window.MotionSuperpowers.{graph_fn}("#{comp_id}-comp", tl, {min(0.85, t_draw_start):.2f}, {graph_opts});
-        window.MotionSuperpowers.reactBitsPrimitives.rbTiltedCard("#{comp_id}-card", tl, 0.16);
-        window.MotionSuperpowers.reactBitsPrimitives.rbSpotlightCard("#{comp_id}-card", tl, {max(0.55, t_p1 - 0.25):.2f});
+        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: {'0xef4444' if is_drain else '0xc8a96a'}, coreColor: 0x3b82f6, haloColor: 0xc8a96a }});
+        window.MotionSuperpowers.{graph_fn}("#{comp_id}-comp", tl, 0.0, {graph_opts});
+        window.MotionSuperpowers.reactBitsPrimitives.rbSpotlightCard("#{comp_id}-card", tl, {max(0.55, t_p2 - 0.25):.2f});
       }}
+      tl.to("#{comp_id}-stage", {{ opacity: 0, duration: 0.20, ease: "power2.out" }}, {max(0.5, dur - 0.22):.2f});
     """
     return wrap_scene(comp_id, style, body, script, th)
 
@@ -1278,65 +1311,77 @@ def tpl_laser_scan(beat: dict, theme: dict, broll_src: str | None = None) -> str
     th = theme
     comp_id = beat["id"]
     dur = float(beat["durationSec"])
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     t_zero = find_any_word_start(beat, ("scores", "every", "zero"), 0.55)
     t_hundred = find_any_word_start(beat, ("hundred", "100"), max(t_zero + 0.85, 1.85))
     t_flag = find_any_word_start(beat, ("flag", "likely", "redemptions", "early"), max(t_hundred + 0.18, 2.45))
     sweep_dur = max(1.25, min(2.1, t_hundred - t_zero + 0.25))
     t_scan = max(0.65, min(dur - 1.35, t_flag - 0.30))
     title_html = format_headline_accent(beat["onScreen"] or "0-100 AI Churn Alert", "accent-blue", th)
+    card_bg = "#131822" if is_obs else "#FFFFFF"
+    card_border = th.get("border", "1px solid rgba(255,255,255,0.08)") if is_obs else "none"
+    card_shadow = "0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 36px 90px rgba(0,240,255,0.22)"
+    name_col = "#F4F6FA" if is_obs else "#0F172A"
+    pill_bg = "rgba(200,169,106,0.14)" if is_obs else "#EFF6FF"
+    pill_col = "#C8A96A" if is_obs else "#2563EB"
+    row_bg = "#1A2130" if is_obs else "#FFFFFF"
+    feed_bg = "#0E131C" if is_obs else "#F8FAFC"
     style = f"""
       .ls-card {{
         position: relative;
-        width: 860px;
-        border-radius: 30px;
-        background: #FFFFFF;
-        padding: 20px 26px;
-        box-shadow: 0 36px 90px rgba(0,240,255,0.22);
+        width: 920px;
+        border-radius: 28px;
+        background: {card_bg};
+        border: {card_border};
+        padding: 32px 36px;
+        box-shadow: {card_shadow};
         overflow: hidden;
       }}
-      .ls-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }}
-      .ls-name {{ font-size: 28px; font-weight: 850; color: #0F172A; }}
-      .ls-pill {{ font-size: 22px; font-weight: 800; padding: 8px 18px; border-radius: 999px; background: #EFF6FF; color: #2563EB; }}
+      .ls-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }}
+      .ls-name {{ font-size: 34px; font-weight: 600; color: {name_col}; }}
+      .ls-pill {{ font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; padding: 8px 18px; border-radius: 999px; background: {pill_bg}; color: {pill_col}; }}
       .ls-feed-vp {{
-        height: 118px;
+        height: 158px;
         overflow: hidden;
         border-radius: 18px;
-        background: #F8FAFC;
-        margin-top: 10px;
-        padding: 10px 14px;
+        background: {feed_bg};
+        margin-top: 12px;
+        padding: 12px 14px;
       }}
-      .ls-feed-inner {{ display: flex; flex-direction: column; gap: 10px; }}
+      .ls-feed-inner {{ display: flex; flex-direction: column; gap: 12px; }}
       .ls-row {{
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 12px 16px;
+        padding: 14px 18px;
         border-radius: 14px;
-        background: #FFFFFF;
-        font-size: 22px;
-        font-weight: 750;
-        color: #0F172A;
+        background: {row_bg};
+        border: 1px solid rgba(255,255,255,0.06);
+        font-size: 26px;
+        font-weight: 500;
+        color: {name_col};
       }}
-      .ls-badge-hi {{ padding: 4px 12px; border-radius: 999px; background: #FEE2E2; color: #DC2626; font-weight: 850; font-size: 20px; }}
-      .ls-badge-md {{ padding: 4px 12px; border-radius: 999px; background: #FEF3C7; color: #B45309; font-weight: 850; font-size: 20px; }}
-      .ls-badge-ok {{ padding: 4px 12px; border-radius: 999px; background: #ECFDF5; color: #047857; font-weight: 850; font-size: 20px; }}
+      .ls-badge-hi {{ font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; padding: 6px 14px; border-radius: 999px; background: rgba(239,68,68,0.14); color: #FCA5A5; font-weight: 700; font-size: 22px; }}
+      .ls-badge-md {{ font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; padding: 6px 14px; border-radius: 999px; background: #131822; color: #FBBF24; font-weight: 700; font-size: 22px; }}
+      .ls-badge-ok {{ font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; padding: 6px 14px; border-radius: 999px; background: rgba(34,197,94,0.14); color: #4ADE80; font-weight: 700; font-size: 22px; }}
       .ls-beam {{
         position: absolute;
         left: 0;
         right: 0;
         top: 0;
-        height: 8px;
-        background: linear-gradient(90deg, rgba(0,240,255,0), #00F0FF 45%, #3B82F6 65%, rgba(0,240,255,0));
-        box-shadow: 0 0 32px 10px rgba(0,240,255,0.65);
+        height: 6px;
+        background: linear-gradient(90deg, rgba(200,169,106,0), #C8A96A 45%, #3B82F6 65%, rgba(200,169,106,0));
+        box-shadow: 0 0 28px 8px rgba(200,169,106,0.45);
         opacity: 0;
       }}
     """
     body = f"""
     <div class="bg-dark">
-      <div class="glow-horizon" data-layout-allow-overflow></div>
-      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.14;" data-layout-ignore></canvas>
-      <div class="safe-stage">
-        <div id="{comp_id}-kicker" class="kicker" style="color:#00F0FF;">REAL-TIME PORTFOLIO SCAN</div>
+      <div class="glow-tr" data-layout-allow-overflow></div>
+      <div class="glow-bl" data-layout-allow-overflow></div>
+      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.12;" data-layout-ignore></canvas>
+      <div id="{comp_id}-stage" class="safe-stage">
+        <div id="{comp_id}-kicker" class="kicker" style="color:var(--accent);">REAL-TIME PORTFOLIO SCAN</div>
         <h2 id="{comp_id}-title" class="headline headline-dark">{title_html}</h2>
         <div id="{comp_id}-card" class="ls-card">
           <div class="ls-top">
@@ -1346,9 +1391,9 @@ def tpl_laser_scan(beat: dict, theme: dict, broll_src: str | None = None) -> str
           <svg id="{comp_id}-gauge" style="width:100%;height:265px;display:block;" data-layout-ignore></svg>
           <div id="{comp_id}-vp" class="ls-feed-vp">
             <div class="ls-feed-inner">
-              <div class="ls-row"><span>Portfolio A • SIP Paused</span><span class="ls-badge-hi">87 / 100</span></div>
-              <div class="ls-row"><span>Portfolio B • Idle App 45d</span><span class="ls-badge-md">64 / 100</span></div>
-              <div class="ls-row"><span>Portfolio C • Steady SIPs</span><span class="ls-badge-ok">14 / 100</span></div>
+              <div class="ls-row"><span>Portfolio A • SIP Paused</span><span class="ls-badge-hi">87/100</span></div>
+              <div class="ls-row"><span>Portfolio B • Idle App 45d</span><span class="ls-badge-md">64/100</span></div>
+              <div class="ls-row"><span>Portfolio C • Steady SIPs</span><span class="ls-badge-ok">14/100</span></div>
             </div>
           </div>
           <div id="{comp_id}-beam" class="ls-beam"></div>
@@ -1357,20 +1402,21 @@ def tpl_laser_scan(beat: dict, theme: dict, broll_src: str | None = None) -> str
     </div>
     """
     script = f"""
-      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 24, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power4.out" }}, 0.04);
-      tl.fromTo("#{comp_id}-card", {{ opacity: 0, y: 46, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "power4.out" }}, 0.14);
+      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 24, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }}, 0.04);
+      tl.fromTo("#{comp_id}-card", {{ opacity: 0, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out" }}, 0.12);
       tl.fromTo("#{comp_id}-beam", {{ opacity: 0, y: 0 }}, {{ opacity: 1, duration: 0.10, immediateRender: false }}, {t_scan:.2f});
-      tl.to("#{comp_id}-beam", {{ y: 430, duration: 0.72, ease: "power2.inOut" }}, {t_scan + 0.05:.2f});
-      tl.to("#{comp_id}-pill", {{ backgroundColor: "#FEE2E2", color: "#DC2626", scale: 1.06, duration: 0.24, ease: "back.out(1.4)" }}, {min(dur - 0.55, t_flag):.2f});
+      tl.to("#{comp_id}-beam", {{ y: 450, duration: 0.72, ease: "power2.inOut" }}, {t_scan + 0.05:.2f});
+      tl.to("#{comp_id}-pill", {{ backgroundColor: "rgba(239,68,68,0.14)", color: "#FCA5A5", scale: 1.05, duration: 0.24, ease: "back.out(1.4)" }}, {min(dur - 0.55, t_flag):.2f});
       tl.set("#{comp_id}-pill", {{ textContent: "HIGH EXIT RISK" }}, {min(dur - 0.55, t_flag):.2f});
       tl.to("#{comp_id}-beam", {{ opacity: 0, duration: 0.14 }}, {t_scan + 0.78:.2f});
       if (window.MotionSuperpowers) {{
-        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0x00f0ff, coreColor: 0x2563eb, haloColor: 0x38bdf8 }});
-        window.MotionSuperpowers.animChurnGauge("#{comp_id}-gauge", 87, tl, {min(0.85, t_zero):.2f}, {{ dark: false, duration: {sweep_dur:.2f}, alertAt: {min(dur - 0.45, t_flag):.2f} }});
-        window.MotionSuperpowers.lenisScrollWalkthrough("#{comp_id}-vp", tl, 98, {min(dur - 1.2, t_zero + 0.35):.2f}, {max(1.2, dur - 1.05):.2f});
+        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0xc8a96a, coreColor: 0x3b82f6, haloColor: 0x94a3b8 }});
+        window.MotionSuperpowers.animChurnGauge("#{comp_id}-gauge", 87, tl, {min(0.85, t_zero):.2f}, {{ dark: {'true' if is_obs else 'false'}, duration: {sweep_dur:.2f}, alertAt: {min(dur - 0.45, t_flag):.2f} }});
+        window.MotionSuperpowers.lenisScrollWalkthrough("#{comp_id}-vp", tl, 76, {min(dur - 1.2, t_zero + 0.35):.2f}, {max(1.2, dur - 1.15):.2f});
         window.MotionSuperpowers.reactBitsPrimitives.rbDecryptedText("#{comp_id}-kicker", tl, 0.04, {{ seed: 19 }});
         window.MotionSuperpowers.reactBitsPrimitives.rbSpotlightCard("#{comp_id}-card", tl, {max(0.24, t_scan):.2f});
       }}
+      tl.to("#{comp_id}-stage", {{ opacity: 0, duration: 0.20, ease: "power2.out" }}, {max(0.5, dur - 0.22):.2f});
     """
     return wrap_scene(comp_id, style, body, script, th)
 
@@ -1504,20 +1550,22 @@ def tpl_versus_depth(beat: dict, theme: dict, broll_src: str | None = None) -> s
     comp_id = beat["id"]
     dur = float(beat["durationSec"])
     is_dark = bool(th.get("is_dark"))
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     is_ed = bool(th.get("is_editorial"))
     low_sp = f"{beat.get('spoken','')} {beat.get('onScreen','')}".lower()
     is_churn_pain = any(k in low_sp for k in ("quietly", "without warning", "before", "retention"))
-    t_row2 = find_any_word_start(beat, ("quietly", "before", "money"), 0.90)
-    t_judge = min(max(1.25, dur * 0.48), find_any_word_start(beat, ("retention", "call", "trapping", "ever"), 1.65))
+    t_row2 = find_any_word_start(beat, ("quietly", "before", "money"), 0.85)
+    t_judge = min(max(1.40, dur * 0.50), find_any_word_start(beat, ("retention", "call", "trapping", "ever"), 2.00))
     title_html = format_headline_accent(beat["onScreen"] or "The Hidden AUM Leak", "accent-red" if is_churn_pain else "accent-blue", theme)
 
-    card_bg = "rgba(15, 23, 42, 0.92)" if is_dark else "#FFFFFF"
-    hd_col = "#F8FAFC" if is_dark else "#111111"
-    pt_col = "#CBD5E1" if is_dark else "#57534E"
-    slab_l = css_slab(10) if is_ed else ("0 24px 60px rgba(0,0,0,0.45)" if is_dark else "0 24px 56px rgba(15,23,42,0.12)")
-    slab_r = css_slab(14) if is_ed else ("0 28px 68px rgba(0,240,255,0.14)" if is_dark else "0 28px 64px rgba(15,23,42,0.16)")
-    border_l = "1.5px solid rgba(239,68,68,0.42)" if is_dark else "none"
-    border_r = "1.5px solid rgba(52,211,153,0.48)" if is_dark else "none"
+    card_bg = "#131822" if is_obs else ("rgba(15, 23, 42, 0.92)" if is_dark else "#FFFFFF")
+    card_bg_hi = "#1A2130" if is_obs else card_bg
+    hd_col = "#F4F6FA" if is_dark else "#111111"
+    pt_col = "#94A3B8" if is_obs else ("#CBD5E1" if is_dark else "#57534E")
+    slab_l = css_slab(10) if is_ed else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_dark else "0 24px 56px rgba(15,23,42,0.12)")
+    slab_r = css_slab(14) if is_ed else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_dark else "0 28px 64px rgba(15,23,42,0.16)")
+    border_l = "1px solid rgba(255,255,255,0.08)" if is_dark else "none"
+    border_r = "1px solid rgba(200,169,106,0.35)" if is_obs else ("1.5px solid rgba(52,211,153,0.48)" if is_dark else "none")
 
     if is_churn_pain:
         l_head = "Silent Exit Blindspot"
@@ -1526,7 +1574,7 @@ def tpl_versus_depth(beat: dict, theme: dict, broll_src: str | None = None) -> s
             "&ndash; Clients pull SIP cash quietly",
             "&ndash; Too late for a retention call",
         ]
-        r_head = f'Early <span style="background:var(--marker);color:#111111;padding:2px 12px;border-radius:10px;">Retention Signal</span>'
+        r_head = f'Early <span style="background:rgba(200,169,106,0.18);color:#C8A96A;padding:4px 14px;border-radius:10px;">Retention Signal</span>'
         r_pts = [
             "&#10003; Live 0–100 exit risk score",
             "&#10003; Flags paused SIPs proactively",
@@ -1539,7 +1587,7 @@ def tpl_versus_depth(beat: dict, theme: dict, broll_src: str | None = None) -> s
             "&ndash; 5 disconnected portals &amp; logins",
             "&ndash; Zero early redemption warning",
         ]
-        r_head = f'Wylth <span style="background:var(--marker);color:#111111;padding:2px 12px;border-radius:10px;">1-Login OS</span>'
+        r_head = f'Wylth <span style="background:rgba(200,169,106,0.18);color:#C8A96A;padding:4px 14px;border-radius:10px;">1-Login OS</span>'
         r_pts = [
             "&#10003; ~&#8377;10,000/yr flat (0% AUM fee)",
             "&#10003; BSE, NSE &amp; MFU in one cart",
@@ -1549,39 +1597,38 @@ def tpl_versus_depth(beat: dict, theme: dict, broll_src: str | None = None) -> s
     style = f"""
       .vd-card {{
         position: relative;
-        width: 850px;
+        width: 920px;
         background: {card_bg};
-        border-radius: 30px;
-        padding: 28px 36px;
+        border-radius: 28px;
+        padding: 34px 40px;
         margin-bottom: 24px;
       }}
       .vd-left {{ box-shadow: {slab_l}; border: {border_l}; }}
-      .vd-right {{ box-shadow: {slab_r}; border: {border_r}; opacity: 0; }}
-      .vd-hd {{ font-size: 42px; font-weight: 850; color: {hd_col}; letter-spacing: -0.03em; margin-bottom: 10px; }}
-      .vd-pt {{ font-size: 29px; font-weight: 600; color: {pt_col}; padding: 5px 0; }}
+      .vd-right {{ background: {card_bg_hi}; box-shadow: {slab_r}; border: {border_r}; opacity: 0; }}
+      .vd-hd {{ font-size: 34px; font-weight: 600; color: {hd_col}; letter-spacing: -0.02em; margin-bottom: 14px; }}
+      .vd-pt {{ font-size: 28px; font-weight: 500; color: {pt_col}; padding: 5px 0; }}
       .vd-stamp {{
         position: absolute;
-        right: 28px;
-        top: 22px;
-        width: 86px;
-        height: 86px;
+        right: 34px;
+        top: 28px;
+        width: 78px;
+        height: 78px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 50px;
-        font-weight: 900;
-        color: #FFFFFF;
+        font-size: 44px;
+        font-weight: 700;
         opacity: 0;
       }}
-      .vd-bad {{ background: #FF3B2F; box-shadow: 0 8px 0 #B91C1C; }}
-      .vd-good {{ background: #16A34A; box-shadow: 0 8px 0 #15803D; }}
+      .vd-bad {{ background: rgba(239,68,68,0.16); color: #FCA5A5; border: 1.5px solid #EF4444; }}
+      .vd-good {{ background: rgba(34,197,94,0.16); color: #4ADE80; border: 1.5px solid #22C55E; }}
     """
     body = f"""
     <div class="{'bg-dark' if is_dark else 'bg-studio'}">
       {bg_backdrop_html(theme, broll_src, comp_id)}
       <div id="{comp_id}-stage" class="safe-stage">
-        <div id="{comp_id}-kicker" class="kicker">SIDE-BY-SIDE COMPARISON</div>
+        <div id="{comp_id}-kicker" class="kicker">BEFORE VS. AFTER</div>
         <h2 id="{comp_id}-title" class="headline {'headline-dark' if is_dark else ''}">{title_html}</h2>
         <div id="{comp_id}-lcard" class="vd-card vd-left">
           <div class="vd-hd">{l_head}</div>
@@ -1592,24 +1639,24 @@ def tpl_versus_depth(beat: dict, theme: dict, broll_src: str | None = None) -> s
         </div>
         <div id="{comp_id}-rcard" class="vd-card vd-right">
           <div class="vd-hd">{r_head}</div>
-          <div class="vd-pt vd-rpt">{r_pts[0]}</div>
-          <div class="vd-pt vd-rpt">{r_pts[1]}</div>
-          <div class="vd-pt vd-rpt">{r_pts[2]}</div>
+          <div class="vd-pt vd-rpt" style="color:#F4F6FA;">{r_pts[0]}</div>
+          <div class="vd-pt vd-rpt" style="color:#F4F6FA;">{r_pts[1]}</div>
+          <div class="vd-pt vd-rpt" style="color:#F4F6FA;">{r_pts[2]}</div>
           <div id="{comp_id}-ok" class="vd-stamp vd-good" data-layout-ignore>&#10003;</div>
         </div>
       </div>
     </div>
     """
     script = f"""
-      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power4.out" }}, 0.03);
-      tl.fromTo("#{comp_id}-lcard", {{ opacity: 0, y: 40, rotationY: -14 }}, {{ opacity: 1, y: 0, rotationY: 0, duration: 0.42, ease: "power4.out" }}, 0.12);
-      tl.fromTo("#{comp_id} .vd-lpt", {{ opacity: 0, x: -16 }}, {{ opacity: 1, x: 0, duration: 0.28, stagger: 0.28, ease: "power3.out" }}, 0.26);
-      tl.fromTo("#{comp_id}-x", {{ opacity: 0, scale: 1.7, rotation: -36 }}, {{ opacity: 1, scale: 1, rotation: -8, duration: 0.26, ease: "back.out(1.6)", immediateRender: false }}, {max(0.75, t_row2):.2f});
-      tl.fromTo("#{comp_id}-rcard", {{ opacity: 0, y: 48, rotationY: 14 }}, {{ opacity: 1, y: 0, rotationY: 0, duration: 0.44, ease: "power4.out", immediateRender: false }}, {max(1.10, t_judge - 0.15):.2f});
-      tl.to("#{comp_id}-lcard", {{ scale: 0.92, z: -260, opacity: 0.58, filter: "grayscale(0.8)", duration: 0.38, ease: "power2.inOut" }}, {t_judge:.2f});
-      tl.fromTo("#{comp_id} .vd-rpt", {{ opacity: 0, x: -14 }}, {{ opacity: 1, x: 0, duration: 0.28, stagger: 0.24, ease: "power3.out", immediateRender: false }}, {t_judge + 0.14:.2f});
-      tl.fromTo("#{comp_id}-ok", {{ opacity: 0, scale: 1.7, rotation: -36 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.26, ease: "back.out(1.7)", immediateRender: false }}, {min(dur - 0.55, t_judge + 0.42):.2f});
-      tl.to("#{comp_id}-stage", {{ scale: 1.05, y: -18, opacity: 0, duration: 0.20, ease: "power3.in" }}, {max(0.5, dur - 0.22):.2f});
+      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }}, 0.03);
+      tl.fromTo("#{comp_id}-lcard", {{ opacity: 0, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out" }}, 0.10);
+      tl.fromTo("#{comp_id} .vd-lpt", {{ opacity: 0, x: -16 }}, {{ opacity: 1, x: 0, duration: 0.28, stagger: 0.24, ease: "power3.out" }}, 0.24);
+      tl.fromTo("#{comp_id}-x", {{ opacity: 0, scale: 1.4 }}, {{ opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.6)", immediateRender: false }}, {max(0.75, t_row2):.2f});
+      tl.fromTo("#{comp_id}-rcard", {{ opacity: 0, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out", immediateRender: false }}, {max(1.10, t_judge - 0.15):.2f});
+      tl.to("#{comp_id}-lcard", {{ scale: 0.94, y: -16, opacity: 0.45, filter: "blur(1.5px)", duration: 0.45, ease: "power2.out" }}, {t_judge:.2f});
+      tl.fromTo("#{comp_id} .vd-rpt", {{ opacity: 0, x: -14 }}, {{ opacity: 1, x: 0, duration: 0.28, stagger: 0.22, ease: "power3.out", immediateRender: false }}, {t_judge + 0.14:.2f});
+      tl.fromTo("#{comp_id}-ok", {{ opacity: 0, scale: 1.4 }}, {{ opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.7)", immediateRender: false }}, {min(dur - 0.55, t_judge + 0.42):.2f});
+      tl.to("#{comp_id}-stage", {{ opacity: 0, duration: 0.20, ease: "power2.out" }}, {max(0.5, dur - 0.22):.2f});
     """
     return wrap_scene(comp_id, style, body, script, th)
 
@@ -1865,58 +1912,67 @@ def tpl_compounding_dual(beat: dict, theme: dict, broll_src: str | None = None) 
     comp_id = beat["id"]
     dur = float(beat["durationSec"])
     is_dark = bool(th.get("is_dark"))
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     t_curve = find_any_word_start(beat, ("loans", "mutual", "offer"), 0.35)
     t_comp = find_any_word_start(beat, ("compounding", "alive", "needs"), max(1.6, dur * 0.52))
-    draw_dur = max(1.9, min(dur - 0.55, t_comp + 0.85) - t_curve)
+    draw_dur = 2.00 if is_obs else max(1.9, min(dur - 0.55, t_comp + 0.85) - t_curve)
     title_html = format_headline_accent(beat["onScreen"] or "Keep *Compounding* Alive", "accent-green", th)
-    card_shadow = css_slab(12) if th.get("is_editorial") else "0 30px 80px rgba(16,185,129,0.22)"
+    card_bg = "#131822" if is_obs else "#FFFFFF"
+    card_border = th.get("border", "1px solid rgba(255,255,255,0.08)") if is_obs else "none"
+    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 30px 80px rgba(16,185,129,0.22)")
+    ok_bg = "rgba(34,197,94,0.14)" if is_obs else "#ECFDF5"
+    ok_col = "#4ADE80" if is_obs else "#047857"
+    err_bg = "rgba(239,68,68,0.14)" if is_obs else "#FEE2E2"
+    err_col = "#FCA5A5" if is_obs else "#DC2626"
     style = f"""
       .dc-card {{
-        width: 860px;
-        border-radius: 30px;
-        background: #FFFFFF;
-        padding: 22px 24px;
+        width: 920px;
+        border-radius: 28px;
+        background: {card_bg};
+        border: {card_border};
+        padding: 32px 36px;
         box-shadow: {card_shadow};
       }}
-      .dc-badges {{ display: flex; gap: 16px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }}
+      .dc-badges {{ display: flex; gap: 18px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }}
       .dc-pill {{
-        padding: 12px 24px;
+        padding: 12px 26px;
         border-radius: 999px;
-        font-size: 24px;
-        font-weight: 850;
-        background: #ECFDF5;
-        color: #047857;
+        font-size: 26px;
+        font-weight: 600;
+        background: {ok_bg};
+        color: {ok_col};
         opacity: 0;
       }}
     """
     body = f"""
     <div class="{'bg-dark' if is_dark else 'bg-studio'}">
       {bg_backdrop_html(th, broll_src, comp_id)}
-      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.14;" data-layout-ignore></canvas>
+      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.12;" data-layout-ignore></canvas>
       <div id="{comp_id}-stage" class="safe-stage">
-        <div id="{comp_id}-kicker" class="kicker" style="color:#10B981;">LOANS AGAINST MUTUAL FUNDS</div>
+        <div id="{comp_id}-kicker" class="kicker" style="color:{'#C8A96A' if is_obs else '#10B981'};">LOANS AGAINST MUTUAL FUNDS</div>
         <h2 id="{comp_id}-title" class="headline {'headline-dark' if is_dark else ''}">{title_html}</h2>
         <div id="{comp_id}-card" class="dc-card">
-          <svg id="{comp_id}-svg" style="width:100%;height:350px;display:block;" data-layout-ignore></svg>
+          <svg id="{comp_id}-svg" style="width:100%;height:370px;display:block;" data-layout-ignore></svg>
           <div class="dc-badges">
             <span id="{comp_id}-p1" class="dc-pill">Stay Invested via LAMF</span>
-            <span id="{comp_id}-p2" class="dc-pill" style="background:#FEE2E2;color:#DC2626;">vs Early Redemption</span>
+            <span id="{comp_id}-p2" class="dc-pill" style="background:{err_bg};color:{err_col};">vs Early Redemption</span>
           </div>
         </div>
       </div>
     </div>
     """
     script = f"""
-      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power4.out" }}, 0.04);
-      tl.fromTo("#{comp_id}-card", {{ opacity: 0, y: 44, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.46, ease: "power4.out" }}, 0.14);
+      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }}, 0.04);
+      tl.fromTo("#{comp_id}-card", {{ opacity: 0, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out" }}, 0.12);
       tl.fromTo("#{comp_id}-p1", {{ opacity: 0, y: 14, scale: 0.90 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.4)", immediateRender: false }}, {min(dur - 1.2, max(0.55, t_curve + 0.45)):.2f});
       tl.fromTo("#{comp_id}-p2", {{ opacity: 0, y: 14, scale: 0.90 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.4)", immediateRender: false }}, {min(dur - 0.85, t_comp):.2f});
       tl.to("#{comp_id}-p1", {{ scale: 1.06, duration: 0.24, yoyo: true, repeat: 1, ease: "power2.out" }}, {min(dur - 0.65, t_comp + 0.15):.2f});
       if (window.MotionSuperpowers) {{
-        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0x10b981, coreColor: 0x059669, haloColor: 0x34d399 }});
-        window.MotionSuperpowers.animCompoundingGraph("#{comp_id}-svg", tl, {min(0.65, t_curve):.2f}, {{ dark: false, duration: {draw_dur:.2f} }});
+        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0xc8a96a, coreColor: 0x3b82f6, haloColor: 0x22c55e }});
+        window.MotionSuperpowers.animCompoundingGraph("#{comp_id}-svg", tl, {min(0.65, t_curve):.2f}, {{ dark: {'true' if is_obs else 'false'}, duration: {draw_dur:.2f} }});
         window.MotionSuperpowers.reactBitsPrimitives.rbSpotlightCard("#{comp_id}-card", tl, {min(dur - 0.85, t_comp):.2f});
       }}
+      tl.to("#{comp_id}-stage", {{ opacity: 0, duration: 0.20, ease: "power2.out" }}, {max(0.5, dur - 0.22):.2f});
     """
     return wrap_scene(comp_id, style, body, script, th)
 
@@ -1926,59 +1982,78 @@ def tpl_pitch_whatsapp(beat: dict, theme: dict, broll_src: str | None = None) ->
     comp_id = beat["id"]
     dur = float(beat["durationSec"])
     is_dark = bool(th.get("is_dark"))
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     t_deck = find_any_word_start(beat, ("pitch", "decks", "send"), 0.25)
     t_follow = find_any_word_start(beat, ("follow", "right", "inside"), 1.55)
     t_wa = find_any_word_start(beat, ("whatsapp", "crm", "built-in"), max(t_follow + 0.45, 2.35))
     title_html = format_headline_accent(beat["onScreen"] or "AI Pitch Decks + *WhatsApp CRM*", "accent-green", th)
-    card_shadow = css_slab(12) if th.get("is_editorial") else "0 30px 76px rgba(15,23,42,0.22)"
+    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 30px 76px rgba(15,23,42,0.22)")
+    deck_bg = "#1A2130" if is_obs else "#FFFFFF"
+    deck_border = "1px solid rgba(255,255,255,0.08)" if is_obs else "none"
+    deck_title_col = "#F4F6FA" if is_obs else "#0F172A"
+    deck_sub_col = "#94A3B8" if is_obs else "#475569"
+    badge_bg = "rgba(200,169,106,0.16)" if is_obs else "#EFF6FF"
+    badge_col = "#C8A96A" if is_obs else "#2563EB"
+    wa_bg = "#131822" if is_obs else "#0F172A"
+    wa_border = "1px solid rgba(200,169,106,0.35)" if is_obs else "1.5px solid rgba(16,185,129,0.45)"
     style = f"""
-      .pw-wrap {{ width: 860px; display: flex; flex-direction: column; gap: 16px; }}
+      .pw-wrap {{ width: 920px; display: flex; flex-direction: column; gap: 20px; }}
       .pw-deck {{
-        background: #FFFFFF;
+        background: {deck_bg};
+        border: {deck_border};
         border-radius: 28px;
-        padding: 20px 26px;
+        padding: 26px 34px;
         box-shadow: {card_shadow};
       }}
       .pw-dhead {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }}
-      .pw-dtitle {{ font-size: 31px; font-weight: 850; color: #0F172A; }}
-      .pw-dbadge {{ padding: 8px 18px; border-radius: 999px; background: #EFF6FF; color: #2563EB; font-family: 'Inter', sans-serif; font-size: 19px; font-weight: 800; }}
-      .pw-bars {{ display: grid; grid-template-columns: 1.5fr 1fr 0.8fr; gap: 10px; height: 22px; border-radius: 12px; overflow: hidden; margin-top: 12px; }}
+      .pw-dtitle {{ font-size: 34px; font-weight: 600; color: {deck_title_col}; }}
+      .pw-dbadge {{ padding: 8px 18px; border-radius: 999px; background: {badge_bg}; color: {badge_col}; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; }}
+      .pw-bars {{ display: grid; grid-template-columns: 1.5fr 1fr 0.8fr; gap: 10px; height: 22px; border-radius: 12px; overflow: hidden; margin-top: 14px; }}
       .pw-wa {{
-        background: #0F172A;
-        border: 1.5px solid rgba(16,185,129,0.45);
+        background: {wa_bg};
+        border: {wa_border};
         border-radius: 28px;
-        padding: 18px 22px;
-        color: #FFFFFF;
+        padding: 24px 32px;
+        box-shadow: {card_shadow};
+        color: #F4F6FA;
         opacity: 0;
       }}
-      .pw-wa-head {{ display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #34D399; margin-bottom: 10px; }}
-      .pw-crm-vp {{ height: 185px; overflow: hidden; border-radius: 16px; }}
-      .pw-crm-inner {{ display: flex; flex-direction: column; gap: 12px; }}
+      .pw-wa-head {{ display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #C8A96A; margin-bottom: 12px; }}
+      .pw-crm-vp {{
+        height: 215px;
+        overflow: hidden;
+        border-radius: 16px;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 14%, #000000 86%, transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000000 14%, #000000 86%, transparent 100%);
+      }}
+      .pw-crm-inner {{ display: flex; flex-direction: column; gap: 12px; padding: 14px 0; }}
       .pw-bubble {{
-        background: #064E3B;
+        background: rgba(34,197,94,0.14);
+        border: 1px solid rgba(74,222,128,0.28);
         border-radius: 18px;
-        padding: 14px 18px;
-        font-size: 24px;
-        font-weight: 650;
+        padding: 16px 20px;
+        font-size: 28px;
+        font-weight: 500;
+        color: #F4F6FA;
         line-height: 1.28;
       }}
       .pw-bubble-alt {{
-        background: rgba(30, 41, 59, 0.92);
-        border: 1px solid rgba(56,189,248,0.35);
+        background: #1A2130;
+        border: 1px solid rgba(255,255,255,0.08);
         border-radius: 18px;
-        padding: 14px 18px;
-        font-size: 23px;
-        font-weight: 650;
-        color: #E2E8F0;
+        padding: 16px 20px;
+        font-size: 27px;
+        font-weight: 500;
+        color: #F4F6FA;
       }}
-      .pw-ticks {{ text-align: right; font-size: 21px; font-weight: 800; color: #38BDF8; margin-top: 8px; opacity: 0; }}
+      .pw-ticks {{ text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #4ADE80; margin-top: 10px; opacity: 0; }}
     """
     body = f"""
     <div class="{'bg-dark' if is_dark else 'bg-studio'}">
       {bg_backdrop_html(th, broll_src, comp_id)}
-      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.14;" data-layout-ignore></canvas>
+      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.12;" data-layout-ignore></canvas>
       <div id="{comp_id}-stage" class="safe-stage">
-        <div id="{comp_id}-kicker" class="kicker" style="color:#10B981;">AI PITCH DECKS + WHATSAPP CRM</div>
+        <div id="{comp_id}-kicker" class="kicker" style="color:var(--accent);">AI PITCH DECKS + WHATSAPP CRM</div>
         <h2 id="{comp_id}-title" class="headline {'headline-dark' if is_dark else ''}">{title_html}</h2>
         <div class="pw-wrap">
           <div id="{comp_id}-deck" class="pw-deck">
@@ -1986,11 +2061,11 @@ def tpl_pitch_whatsapp(beat: dict, theme: dict, broll_src: str | None = None) ->
               <span class="pw-dtitle">Family Portfolio Pitch Deck</span>
               <span class="pw-dbadge">AI GENERATED</span>
             </div>
-            <div style="font-size:22px;font-weight:700;color:#475569;">Multi-Asset Allocation &bull; Overlap &amp; Rebalance Insights</div>
+            <div style="font-size:26px;font-weight:500;color:{deck_sub_col};">Multi-Asset Allocation &bull; Overlap &amp; Rebalance Insights</div>
             <div class="pw-bars" data-layout-ignore>
-              <div style="background:#2563EB;"></div>
-              <div style="background:#10B981;"></div>
-              <div style="background:#F59E0B;"></div>
+              <div style="background:#3B82F6;"></div>
+              <div style="background:#22C55E;"></div>
+              <div style="background:#C8A96A;"></div>
             </div>
           </div>
           <div id="{comp_id}-wa" class="pw-wa">
@@ -2011,15 +2086,16 @@ def tpl_pitch_whatsapp(beat: dict, theme: dict, broll_src: str | None = None) ->
     t_wa_in = max(0.55, min(dur - 2.1, t_follow - 0.15))
     t_ticks_in = max(t_wa_in + 0.70, min(dur - 0.65, t_wa))
     script = f"""
-      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power4.out" }}, 0.04);
-      tl.fromTo("#{comp_id}-deck", {{ opacity: 0, x: -46, scale: 0.94 }}, {{ opacity: 1, x: 0, scale: 1, duration: 0.44, ease: "power4.out" }}, {min(0.45, t_deck):.2f});
-      tl.fromTo("#{comp_id}-wa", {{ opacity: 0, y: 36, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "back.out(1.3)", immediateRender: false }}, {t_wa_in:.2f});
-      tl.fromTo("#{comp_id}-ticks", {{ opacity: 0, scale: 0.85 }}, {{ opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)", immediateRender: false }}, {t_ticks_in:.2f});
+      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }}, 0.04);
+      tl.fromTo("#{comp_id}-deck", {{ opacity: 0, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out" }}, {min(0.45, t_deck):.2f});
+      tl.fromTo("#{comp_id}-wa", {{ opacity: 0, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out", immediateRender: false }}, {t_wa_in:.2f});
+      tl.fromTo("#{comp_id}-ticks", {{ opacity: 0, scale: 0.90 }}, {{ opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)", immediateRender: false }}, {t_ticks_in:.2f});
       if (window.MotionSuperpowers) {{
-        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0x10b981, coreColor: 0x059669, haloColor: 0x38bdf8 }});
+        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0xc8a96a, coreColor: 0x3b82f6, haloColor: 0x22c55e }});
         window.MotionSuperpowers.reactBitsPrimitives.rbSpotlightCard("#{comp_id}-deck", tl, 0.24);
-        window.MotionSuperpowers.lenisScrollWalkthrough("#{comp_id}-vp", tl, 128, {t_wa_in + 0.22:.2f}, {max(1.2, dur - t_wa_in - 0.55):.2f});
+        window.MotionSuperpowers.lenisScrollWalkthrough("#{comp_id}-vp", tl, 86, {t_wa_in + 0.24:.2f}, {max(1.2, dur - t_wa_in - 0.60):.2f});
       }}
+      tl.to("#{comp_id}-stage", {{ opacity: 0, duration: 0.20, ease: "power2.out" }}, {max(0.5, dur - 0.22):.2f});
     """
     return wrap_scene(comp_id, style, body, script, th)
 
@@ -2029,61 +2105,81 @@ def tpl_whitelabel_brand(beat: dict, theme: dict, broll_src: str | None = None) 
     comp_id = beat["id"]
     dur = float(beat["durationSec"])
     is_dark = bool(th.get("is_dark"))
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     has_cta = "wylth.com" in f"{beat.get('spoken','')} {beat.get('onScreen','')}".lower()
     t_brand = find_any_word_start(beat, ("brand", "practice", "under"), 0.85)
-    t_url = find_any_word_start(beat, ("wylth.com", "demo", "book"), max(1.6, dur - 2.15))
+    t_cta_early = max(0.85, min(dur - 2.65, 2.70))
     raw_screen = (beat["onScreen"] or "Your Brand → *wylth.com*").replace("->", "→")
     title_html = format_headline_accent(raw_screen, "accent-blue", th)
-    card_shadow = css_slab(12) if th.get("is_editorial") else "0 30px 76px rgba(37,99,235,0.24)"
+    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 30px 76px rgba(37,99,235,0.24)")
+    app_bg = "#131822" if is_obs else "#FFFFFF"
+    app_border = "1px solid rgba(255,255,255,0.08)" if is_obs else "none"
+    head_div = "1px solid rgba(255,255,255,0.08)" if is_obs else "2px solid #F1F5F9"
+    logo_bg = "#1A2130" if is_obs else "#0F172A"
+    logo_col = "#C8A96A" if is_obs else "#38BDF8"
+    dom_col = "#F4F6FA" if is_obs else "#475569"
+    wl_bg = "rgba(34,197,94,0.14)" if is_obs else "#ECFDF5"
+    wl_col = "#4ADE80" if is_obs else "#047857"
+    tile_bg = "#1A2130" if is_obs else "#F8FAFC"
+    tile_col = "#F4F6FA" if is_obs else "#0F172A"
+    lamf_bg = "#C8A96A" if is_obs else "#D9FF3F"
+    lamf_col = "#0B0E14" if is_obs else "#111111"
+    cta_bg = "#131822" if is_obs else "#FFFFFF"
+    cta_border = "1px solid rgba(200,169,106,0.35)" if is_obs else "none"
+    cta_url_col = "#F4F6FA" if is_obs else "#0F172A"
+    cta_btn_bg = "#C8A96A" if is_obs else "linear-gradient(120deg, #2563EB 0%, #10B981 100%)"
+    cta_btn_col = "#0B0E14" if is_obs else "#FFFFFF"
     style = f"""
       .wl-app {{
-        width: 860px;
-        border-radius: 30px;
-        background: #FFFFFF;
-        padding: 20px 24px;
+        width: 920px;
+        border-radius: 28px;
+        background: {app_bg};
+        border: {app_border};
+        padding: 28px 34px;
         box-shadow: {card_shadow};
       }}
-      .wl-head {{ display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px solid #F1F5F9; margin-bottom: 12px; }}
+      .wl-head {{ display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: {head_div}; margin-bottom: 14px; }}
       .wl-brand {{ display: flex; align-items: center; gap: 14px; }}
-      .wl-logo-box {{ padding: 8px 16px; border-radius: 12px; background: #0F172A; color: #38BDF8; font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 900; }}
-      .wl-domain {{ font-size: 24px; font-weight: 800; color: #475569; }}
-      .wl-badge {{ padding: 8px 18px; border-radius: 999px; background: #ECFDF5; color: #047857; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 800; }}
-      .wl-vp {{ height: 196px; overflow: hidden; }}
+      .wl-logo-box {{ padding: 8px 16px; border-radius: 12px; background: {logo_bg}; color: {logo_col}; border: 1px solid rgba(200,169,106,0.28); font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; }}
+      .wl-domain {{ font-size: 26px; font-weight: 600; color: {dom_col}; }}
+      .wl-badge {{ padding: 8px 18px; border-radius: 999px; background: {wl_bg}; color: {wl_col}; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; }}
+      .wl-vp {{ height: 224px; overflow: hidden; }}
       .wl-vp-inner {{ display: flex; flex-direction: column; gap: 12px; }}
       .wl-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }}
-      .wl-tile {{ background: #F8FAFC; border-radius: 16px; padding: 14px 12px; text-align: center; font-size: 22px; font-weight: 800; color: #0F172A; }}
-      .wl-extra {{ display: flex; justify-content: space-between; align-items: center; background: #EFF6FF; border-radius: 16px; padding: 14px 18px; font-size: 22px; font-weight: 800; color: #1E3A8A; }}
+      .wl-tile {{ background: {tile_bg}; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 16px 12px; text-align: center; font-size: 25px; font-weight: 600; color: {tile_col}; }}
+      .wl-extra {{ display: flex; justify-content: space-between; align-items: center; background: #1A2130; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px 20px; font-size: 24px; font-weight: 600; color: #F4F6FA; }}
       .wl-cta {{
         display: inline-flex;
         align-items: center;
-        gap: 18px;
-        background: #FFFFFF;
-        padding: 16px 32px;
+        gap: 20px;
+        background: {cta_bg};
+        border: {cta_border};
+        padding: 18px 34px;
         border-radius: 999px;
         box-shadow: {card_shadow};
-        margin-top: 20px;
+        margin-top: 28px;
         position: relative;
         opacity: 0;
       }}
-      .wl-url {{ font-size: 38px; font-weight: 900; color: #0F172A; letter-spacing: -0.02em; }}
-      .wl-btn {{ background: linear-gradient(120deg, #2563EB 0%, #10B981 100%); color: #FFFFFF; padding: 12px 28px; border-radius: 999px; font-size: 28px; font-weight: 850; }}
-      .wl-ptr {{ position: absolute; right: 44px; bottom: -20px; width: 36px; height: 36px; opacity: 0; pointer-events: none; }}
+      .wl-url {{ font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 38px; font-weight: 700; color: {cta_url_col}; letter-spacing: -0.02em; }}
+      .wl-btn {{ background: {cta_btn_bg}; color: {cta_btn_col}; padding: 14px 30px; border-radius: 999px; font-size: 28px; font-weight: 700; }}
+      .wl-ptr {{ position: absolute; right: 48px; bottom: -18px; width: 38px; height: 38px; opacity: 0; pointer-events: none; }}
     """
     cta_block = f"""
         <div id="{comp_id}-cta" class="wl-cta">
           <span id="{comp_id}-url" class="wl-url">wylth.com</span>
           <span id="{comp_id}-btn" class="wl-btn" data-layout-ignore>Book a demo</span>
           <svg id="{comp_id}-ptr" class="wl-ptr" viewBox="0 0 24 24" data-layout-ignore>
-            <path d="M4 2L20 11L12.5 13.5L9.5 21L4 2Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M4 2L20 11L12.5 13.5L9.5 21L4 2Z" fill="#F4F6FA" stroke="#0B0E14" stroke-width="2"/>
           </svg>
         </div>
     """ if has_cta else ""
     body = f"""
     <div class="{'bg-dark' if is_dark else 'bg-studio'}">
       {bg_backdrop_html(th, broll_src, comp_id)}
-      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.14;" data-layout-ignore></canvas>
+      <canvas id="{comp_id}-three" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.12;" data-layout-ignore></canvas>
       <div id="{comp_id}-stage" class="safe-stage">
-        <div id="{comp_id}-kicker" class="kicker" style="color:{'#38BDF8' if is_dark else 'var(--accent)'};">YOUR BRAND &bull; CLIENT APP + WEB OS</div>
+        <div id="{comp_id}-kicker" class="kicker" style="color:{'#C8A96A' if is_obs else 'var(--accent)'};">YOUR BRAND &bull; CLIENT APP + WEB OS</div>
         <h2 id="{comp_id}-title" class="headline {'headline-dark' if is_dark else ''}">{title_html}</h2>
         <div id="{comp_id}-app" class="wl-app">
           <div class="wl-head">
@@ -2101,10 +2197,9 @@ def tpl_whitelabel_brand(beat: dict, theme: dict, broll_src: str | None = None) 
                 <div class="wl-tile">Fixed Deposits</div>
                 <div class="wl-tile">Pre-IPO</div>
                 <div class="wl-tile">Insurance</div>
-                <div class="wl-tile" style="background:#D9FF3F;color:#111111;">LAMF</div>
+                <div class="wl-tile" style="background:{lamf_bg};color:{lamf_col};font-weight:700;">LAMF</div>
               </div>
-              <div class="wl-extra"><span>Unified BSE · NSE · MFU Cart</span><span>Live Tax + XIRR</span></div>
-              <div class="wl-extra" style="background:#ECFDF5;color:#065F46;"><span>AI Churn Radar + WhatsApp CRM</span><span>Active</span></div>
+              <div class="wl-extra"><span>Unified BSE · NSE · MFU Cart</span><span style="color:#C8A96A;">Live Tax + XIRR</span></div>
             </div>
           </div>
         </div>
@@ -2112,20 +2207,19 @@ def tpl_whitelabel_brand(beat: dict, theme: dict, broll_src: str | None = None) 
       </div>
     </div>
     """
-    t_cta_in = max(0.85, min(dur - 1.75, t_url - 0.35))
     cta_tweens = f"""
-      tl.fromTo("#{comp_id}-cta", {{ opacity: 0, y: 24, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.4)", immediateRender: false }}, {t_cta_in:.2f});
-      tl.fromTo("#{comp_id}-ptr", {{ opacity: 0, x: 34, y: 24 }}, {{ opacity: 1, x: 0, y: -12, duration: 0.34, ease: "power3.out", immediateRender: false }}, {max(t_cta_in + 0.55, dur - 0.95):.2f});
-      tl.to("#{comp_id}-btn", {{ scale: 0.92, duration: 0.10, yoyo: true, repeat: 1 }}, {max(t_cta_in + 0.85, dur - 0.60):.2f});
+      tl.fromTo("#{comp_id}-cta", {{ opacity: 0, y: 24, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out", immediateRender: false }}, {t_cta_early:.2f});
+      tl.fromTo("#{comp_id}-ptr", {{ opacity: 0, x: 34, y: 24 }}, {{ opacity: 1, x: 0, y: -12, duration: 0.34, ease: "power3.out", immediateRender: false }}, {max(t_cta_early + 0.55, dur - 1.15):.2f});
+      tl.to("#{comp_id}-btn", {{ scale: 0.92, duration: 0.10, yoyo: true, repeat: 1 }}, {max(t_cta_early + 0.95, dur - 0.72):.2f});
     """ if has_cta else ""
     script = f"""
-      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power4.out" }}, 0.04);
-      tl.fromTo("#{comp_id}-app", {{ opacity: 0, y: 36, scale: 0.93 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "power4.out" }}, 0.14);
-      tl.fromTo("#{comp_id} .wl-tile", {{ opacity: 0, scale: 0.86 }}, {{ opacity: 1, scale: 1, duration: 0.24, stagger: 0.08, ease: "back.out(1.4)" }}, 0.26);
+      tl.fromTo("#{comp_id}-title", {{ opacity: 0, y: 22, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }}, 0.04);
+      tl.fromTo("#{comp_id}-app", {{ opacity: 0, y: 50, scale: 0.94, rotationX: 10 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.60, ease: "expo.out" }}, 0.12);
+      tl.fromTo("#{comp_id} .wl-tile", {{ opacity: 0, scale: 0.88 }}, {{ opacity: 1, scale: 1, duration: 0.26, stagger: 0.06, ease: "back.out(1.4)" }}, 0.24);
       {cta_tweens}
       if (window.MotionSuperpowers) {{
-        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0x38bdf8, coreColor: 0x2563eb, haloColor: 0x10b981 }});
-        window.MotionSuperpowers.lenisScrollWalkthrough("#{comp_id}-vp", tl, 118, {min(1.15, t_brand):.2f}, {max(1.2, t_cta_in - min(1.15, t_brand) + 0.65):.2f});
+        window.MotionSuperpowers.threeStageInit("#{comp_id}-three", tl, {{ duration: {dur:.2f}, wireColor: 0xc8a96a, coreColor: 0x3b82f6, haloColor: 0x94a3b8 }});
+        window.MotionSuperpowers.lenisScrollWalkthrough("#{comp_id}-vp", tl, 64, {min(1.10, t_brand):.2f}, {max(1.2, t_cta_early - min(1.10, t_brand) + 0.45):.2f});
         window.MotionSuperpowers.reactBitsPrimitives.rbSpotlightCard("#{comp_id}-app", tl, {max(0.45, t_brand):.2f});
       }}
     """
@@ -2158,14 +2252,15 @@ LAYOUT_BUILDERS = {
 
 
 def build_captions_scene(timings: dict, theme: dict | None = None) -> str:
-    th = theme or TEMPLATE_THEMES["apple_studio"]
+    th = theme or TEMPLATE_THEMES["obsidian_jarvis"]
+    is_obs = bool(th.get("is_obsidian_wealth", False))
     style = f"""
       .cap-wrap {{
         position: absolute;
-        left: 90px;
-        width: 900px;
-        top: 1430px;
-        height: 150px;
+        left: 80px;
+        right: 130px;
+        bottom: 520px;
+        height: 112px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2173,35 +2268,39 @@ def build_captions_scene(timings: dict, theme: dict | None = None) -> str:
       }}
       .cap-pill {{
         position: absolute;
-        max-width: 880px;
-        padding: 20px 36px;
-        border-radius: 999px;
+        max-width: 870px;
+        padding: 14px 26px;
+        border-radius: 18px;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 10px 16px;
-        font-size: 44px;
-        font-weight: 850;
+        gap: 8px 14px;
+        font-family: 'Inter', 'Mukta', sans-serif;
+        font-size: 46px;
+        font-weight: 600;
         letter-spacing: -0.02em;
-        line-height: 1.15;
+        line-height: 1.25;
         visibility: hidden;
         opacity: 0;
-        box-shadow: 0 18px 42px rgba(15,23,42,0.16);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
       }}
       .cap-light {{ background: {th['cap_bg']}; color: {th['cap_text']}; }}
-      .cap-dark {{ background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }}
+      .cap-dark {{ background: rgba(19, 24, 34, 0.88); color: #F4F6FA; }}
       .cap-w {{ display: inline-block; color: inherit; }}
     """
     pills_html = []
     compact_chunks = []
     dark_layouts = {"churn_deck", "obsidian_price", "laser_scan", "pitch_whatsapp", "whitelabel_brand", "compounding_dual", "aum_leak_hook"}
-    active_word_col = th.get("cap_active", "#34D399")
+    active_word_col = th.get("cap_active", "#C8A96A")
 
     all_chunks = []
     for b in timings["beats"]:
         is_dark = bool(th.get("is_dark")) or b.get("layout") in dark_layouts
-        cls = "cap-dark" if is_dark else "cap-light"
+        cls = "cap-dark" if (is_dark or is_obs) else "cap-light"
         for c_idx, chunk in enumerate(b["captionChunks"]):
             all_chunks.append((b["index"], c_idx, cls, is_dark, chunk))
 
@@ -2212,32 +2311,31 @@ def build_captions_scene(timings: dict, theme: dict | None = None) -> str:
         for w_idx, w in enumerate(chunk["words"]):
             wid = f"{gid}-w{w_idx}"
             spans.append(f'<span id="{wid}" class="cap-w">{html.escape(w["text"])}</span>')
-            words_spec.append([wid, w["absStart"], max(w["absStart"] + 0.09, w["absEnd"])])
+            words_spec.append([wid, w["absStart"], max(w["absStart"] + 0.13, w["absEnd"])])
         pills_html.append(f'<div id="{gid}" class="cap-pill {cls}" data-layout-allow-safe-zone>{" ".join(spans)}</div>')
 
         next_start = (
             all_chunks[flat_idx + 1][4]["absStartSec"]
             if flat_idx + 1 < len(all_chunks)
-            else chunk["absEndSec"] + 0.12
+            else timings["totalDurationSec"]
         )
-        st = round(max(0.05, chunk["absStartSec"] - 0.01), 3)
-        en = round(min(chunk["absEndSec"] + 0.06, next_start - 0.02), 3)
-        if en <= st + 0.15:
-            en = round(st + 0.16, 3)
+        st = round(max(0.0, chunk["absStartSec"] - 0.01), 3)
+        en = round(min(max(chunk["absEndSec"] + 0.14, words_spec[-1][2] + 0.04), next_start - 0.01), 3)
+        if en <= st + 0.16:
+            en = round(st + 0.18, 3)
         compact_chunks.append([gid, st, en, 1 if is_dark else 0, words_spec])
 
     chunks_json = json.dumps(compact_chunks, separators=(",", ":"))
     script = f"""
       const CHUNKS = {chunks_json};
       for (const [gid, st, en, isDark, words] of CHUNKS) {{
-        tl.set("#" + gid, {{ visibility: "visible" }}, st);
-        tl.fromTo("#" + gid, {{ opacity: 0, y: 14, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power3.out" }}, st);
-        tl.to("#" + gid, {{ opacity: 0, duration: 0.09, ease: "power2.in" }}, Math.max(st + 0.14, en - 0.09));
+        tl.set("#" + gid, {{ visibility: "visible", opacity: 1 }}, st);
+        tl.fromTo("#" + gid, {{ y: 8, scale: 0.96 }}, {{ y: 0, scale: 1, duration: 0.12, ease: "power3.out" }}, st);
         tl.set("#" + gid, {{ visibility: "hidden", opacity: 0 }}, en);
-        const baseCol = isDark ? "#FFFFFF" : "#F8FAFC";
-        const doneCol = isDark ? "#CBD5E1" : "#E2E8F0";
+        const baseCol = isDark ? "#F4F6FA" : "#F8FAFC";
+        const doneCol = isDark ? "#F4F6FA" : "#E2E8F0";
         for (const [wid, ws, we] of words) {{
-          tl.fromTo("#" + wid, {{ color: baseCol, scale: 1 }}, {{ color: "{active_word_col}", scale: 1.07, duration: 0.08, ease: "power2.out" }}, ws);
+          tl.fromTo("#" + wid, {{ color: baseCol, scale: 1 }}, {{ color: "{active_word_col}", scale: 1.06, duration: 0.13, ease: "power2.out" }}, ws);
           tl.to("#" + wid, {{ color: doneCol, scale: 1, duration: 0.08 }}, we);
         }}
       }}
@@ -2364,7 +2462,7 @@ def main() -> None:
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>

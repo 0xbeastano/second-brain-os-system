@@ -1,12 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WYLTH // NEURAL AI OS</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%2300F0FF'/></svg>" />
+  <title>Wylth AI Second Brain — Grounded Wealth Explainer Reels</title>
+  <meta
+    name="description"
+    content="Give it one mutual-fund topic. Wylth AI Second Brain writes a grounded 9:16 explainer reel from verified notes, runs 5 QA checks, and maps every cited source in 3D."
+  />
+  <link rel="canonical" href="https://wylth-ai-second-brain.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wylth-ai-second-brain.vercel.app/" />
+  <meta property="og:title" content="Wylth AI Second Brain — Grounded Wealth Explainer Reels" />
+  <meta
+    property="og:description"
+    content="One topic in. A grounded 9:16 wealth explainer reel out—backed by traceable notes and an interactive 3D knowledge map."
+  />
+  <meta property="og:image" content="https://wylth-ai-second-brain.vercel.app/assets/poster-v3-sync.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wylth AI Second Brain — Grounded Wealth Explainer Reels" />
+  <meta
+    name="twitter:description"
+    content="Turn a mutual-fund topic into a verified 9:16 reel grounded in Wylth product notes."
+  />
+  <meta name="twitter:image" content="https://wylth-ai-second-brain.vercel.app/assets/poster-v3-sync.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23D4A853'/><text x='8' y='12' text-anchor='middle' font-size='10' font-family='sans-serif' font-weight='bold' fill='%230A0F1C'>W</text></svg>"
+  />
   <link rel="stylesheet" href="css/jarvis-hud.css" />
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+
   <script type="importmap">
     {
       "imports": {
@@ -17,369 +47,932 @@
   </script>
 </head>
 <body>
-  <header class="cmd-bar">
-    <div class="cmd-brand">
-      <div class="arc-dot" aria-hidden="true"></div>
-      <div class="cmd-title">WYLTH // NEURAL AI OS</div>
-      <div class="cmd-telemetry" id="cmd-telemetry">BOOTING NEURAL MATRIX...</div>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="cmd-tabs" role="tablist" aria-label="Primary OS Views">
-      <button type="button" class="cmd-tab" role="tab" id="tab-overview" aria-selected="false">00 // SYSTEM OVERVIEW</button>
-      <button type="button" class="cmd-tab" role="tab" id="tab-core" aria-selected="true">01 // NEURAL CORE</button>
-      <button type="button" class="cmd-tab" role="tab" id="tab-theater" aria-selected="false">02 // REEL THEATER &amp; ARTIFACTS</button>
+  <!-- 1. Top Navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-emblem" aria-hidden="true">W</span>
+        <span>Wylth Second Brain</span>
+      </a>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#sample-reels">Reels</a>
+        <a href="#knowledge-map">Knowledge map</a>
+        <a href="#guardrails">Guardrails</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Book a walkthrough</a>
+        <button
+          type="button"
+          class="nav-mobile-toggle"
+          id="nav-mobile-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Live Three.js 3D Cortical Brain Backdrop (Visible behind Overview glass & interactive in Core) -->
-  <div id="neural-viewport" class="neural-backdrop" aria-hidden="false"></div>
+  <main id="main-content">
+    <!-- 2. Outcome-First Hero -->
+    <section class="hero-section" id="top" aria-labelledby="hero-heading">
+      <!-- Fixed low-opacity constellation silhouette on desktop (zero WebGL cost at hero load) -->
+      <svg class="hero-ambient-bg" viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g stroke="#56B4E9" stroke-opacity="0.22" stroke-width="1">
+          <line x1="920" y1="140" x2="1080" y2="230" />
+          <line x1="1080" y1="230" x2="1240" y2="180" />
+          <line x1="1080" y1="230" x2="1150" y2="410" />
+          <line x1="1240" y1="180" x2="1320" y2="360" />
+          <line x1="1150" y1="410" x2="1320" y2="360" />
+          <line x1="940" y1="490" x2="1150" y2="410" />
+          <line x1="1150" y1="410" x2="1260" y2="570" />
+          <line x1="940" y1="490" x2="1060" y2="620" />
+          <line x1="1060" y1="620" x2="1260" y2="570" />
+        </g>
+        <g>
+          <circle cx="920" cy="140" r="4" fill="#56B4E9" />
+          <circle cx="1080" cy="230" r="7" fill="#D4A853" />
+          <circle cx="1240" cy="180" r="5" fill="#2BB58E" />
+          <circle cx="1150" cy="410" r="8" fill="#56B4E9" />
+          <circle cx="1320" cy="360" r="4.5" fill="#CC79A7" />
+          <circle cx="940" cy="490" r="5" fill="#E69F00" />
+          <circle cx="1260" cy="570" r="5.5" fill="#D4A853" />
+          <circle cx="1060" cy="620" r="4" fill="#56B4E9" />
+        </g>
+      </svg>
 
-  <!-- 00 // SYSTEM OVERVIEW -->
-  <section id="panel-overview" class="stage-panel overview-stage" role="tabpanel" aria-labelledby="tab-overview" hidden>
-    <div class="overview-scroll">
-      <div class="overview-container">
-        <!-- Hero Mission Section -->
-        <div class="hero-glass-card">
-          <div class="hero-status-pill">WYLTH AI SECOND BRAIN &amp; AUTONOMOUS REEL OS // V2.0</div>
-          <h1 class="hero-headline">
-            Turn one wealth-tech topic into a <span class="hero-accent">wiki-grounded, word-locked 9:16 reel</span> and interactive 3D knowledge brain.
-          </h1>
-          <p class="hero-sub">
-            Built for <strong>Wylth (by A3 Tech)</strong> on Nate Herk's Four Cs, Karpathy's LLM Wiki, Kallaway's 3-Hook Framework, and The Bike Method—portable across Antigravity and Claude Code.
-          </p>
-
-          <div class="counter-strip" aria-label="Live System Counters">
-            <div class="counter-tile">
-              <div class="counter-val" id="cnt-neurons" data-target="50">0</div>
-              <div class="counter-lbl">Neurons</div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Wylth by A3 Tech</span>
             </div>
-            <div class="counter-tile">
-              <div class="counter-val" id="cnt-synapses" data-target="358">0</div>
-              <div class="counter-lbl">Synapses</div>
-            </div>
-            <div class="counter-tile">
-              <div class="counter-val" id="cnt-skills" data-target="18">0</div>
-              <div class="counter-lbl">Agent Skills</div>
-            </div>
-            <div class="counter-tile">
-              <div class="counter-val" id="cnt-engines" data-target="3">0</div>
-              <div class="counter-lbl">Render Engines</div>
-            </div>
-            <div class="counter-tile is-zero">
-              <div class="counter-val" id="cnt-hallucinations" data-target="0">0</div>
-              <div class="counter-lbl">Hallucinations</div>
+            <h1 class="h1 hero-h1" id="hero-heading">
+              One topic in. A grounded 60-second reel out.
+            </h1>
+            <p class="hero-sub">
+              Give it a mutual-fund topic. It writes a 9:16 reel using only Wylth's verified notes,
+              checks every line, and shows you exactly which notes it used on a live knowledge map.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" id="hero-watch-btn">
+                Watch a sample reel
+              </button>
+              <a href="#knowledge-map" class="btn btn-secondary">
+                Explore the knowledge map
+              </a>
+              <a href="#how-it-works" class="btn btn-ghost">
+                How it works &#8595;
+              </a>
             </div>
           </div>
 
-          <div class="hero-cta-row">
-            <button type="button" id="cta-enter-core" class="cta-primary">[ ENTER 3D NEURAL CORE &rarr; ]</button>
-            <button type="button" id="cta-watch-reels" class="cta-secondary">[ WATCH GENERATED REELS ]</button>
+          <div class="hero-visual">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <video
+                  id="hero-reel-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="assets/poster-v3-sync.jpg"
+                  src="assets/wylth-stop-redemptions-v3.mp4"
+                >
+                  <track
+                    kind="captions"
+                    src="assets/wylth-stop-redemptions-v3.vtt"
+                    srclang="en-IN"
+                    label="English captions"
+                  />
+                </video>
+                <button
+                  type="button"
+                  class="hero-audio-btn"
+                  id="hero-audio-toggle"
+                  aria-pressed="false"
+                  aria-label="Unmute sample reel"
+                >
+                  Sound off
+                </button>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="hero-source-chip"
+              id="hero-view-sources-btn"
+              title="Highlight the verified notes behind this reel on the knowledge map"
+            >
+              <span><!-- STAT_HERO_NOTES -->Built from 6 notes<!-- /STAT_HERO_NOTES --></span>
+              <strong aria-hidden="true">&#8594;</strong>
+              <span>View sources</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Server-Rendered Proof Strip -->
+    <section class="proof-section" aria-label="Verified system metrics">
+      <div class="container">
+        <div class="proof-grid">
+          <div class="proof-item">
+            <div class="proof-val tabular" id="stat-notes-val" data-target="61"><!-- STAT_NOTES -->61<!-- /STAT_NOTES --></div>
+            <div class="proof-lbl">Verified markdown notes</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val tabular" id="stat-links-val" data-target="434"><!-- STAT_LINKS -->434<!-- /STAT_LINKS --></div>
+            <div class="proof-lbl">Traceable knowledge links</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val tabular" id="stat-reels-val" data-target="6"><!-- STAT_REELS -->6<!-- /STAT_REELS --></div>
+            <div class="proof-lbl">Rendered 9:16 explainer reels</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val tabular"><!-- STAT_QA_GATES -->5 QA gates<!-- /STAT_QA_GATES --></div>
+            <div class="proof-lbl">Checked before every render</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sample Reels with Cited Notes -->
+    <section class="section" id="sample-reels" aria-labelledby="reels-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Sample reels</span>
+            </div>
+            <h2 class="h2" id="reels-heading">Every frame traced to source notes</h2>
+            <p class="section-sub">
+              Each 1080x1920 reel passes all 5 QA gates and embeds verified specs directly from Wylth's product wiki.
+            </p>
+          </div>
+          <a href="#knowledge-map" class="btn btn-secondary btn-sm">Inspect all notes in map</a>
+        </div>
+
+        <div class="reels-grid" id="sample-reels-grid">
+          <!-- Reel 1 -->
+          <article class="card reel-card">
+            <div class="reel-player-box">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-v3-sync.jpg"
+                src="assets/wylth-stop-redemptions-v3.mp4"
+              >
+                <track kind="captions" src="assets/wylth-stop-redemptions-v3.vtt" srclang="en-IN" label="English captions" />
+              </video>
+            </div>
+            <div class="reel-meta-row">
+              <h3 class="h4">Stop Client Redemptions &amp; Grow SIPs</h3>
+              <span class="badge badge-live">PASS (5/5 gates)</span>
+            </div>
+            <div class="reel-specs-line">1080x1920 &middot; 30fps &middot; 33s</div>
+            <p class="reel-topic">
+              Spot silent exit risks early with 0-100 churn scoring, offer loans against mutual funds instead of premature redemptions, and place BSE, NSE, and MFU orders in one cart.
+            </p>
+            <div class="citation-row" aria-label="Cited source notes">
+              <button type="button" class="cite-chip" data-cite-id="wiki/client-churn-predictor.md">Client Churn Predictor</button>
+              <button type="button" class="cite-chip" data-cite-id="wiki/white-label-multi-asset.md">LAMF &amp; Branded App</button>
+              <button type="button" class="cite-chip" data-cite-id="wiki/place-order-2.md">Place Order 2.0</button>
+            </div>
+            <div class="reel-card-actions">
+              <button type="button" class="btn btn-secondary btn-sm reel-see-map-btn" data-reel-id="v7">
+                See in map &#8594;
+              </button>
+              <button type="button" class="btn btn-ghost reel-script-btn" data-doc-id="outputs/reel-how-wylth-ai-helps-mfds-stop-client-redemptions-and-grow-sips-obsidian_jarvis.md">
+                Read script
+              </button>
+            </div>
+          </article>
+
+          <!-- Reel 2 -->
+          <article class="card reel-card">
+            <div class="reel-player-box">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-editorial.jpg"
+                src="assets/wylth-editorial-3d-roi.mp4"
+              >
+                <track kind="captions" src="assets/wylth-editorial-3d-roi.vtt" srclang="en-IN" label="English captions" />
+              </video>
+            </div>
+            <div class="reel-meta-row">
+              <h3 class="h4">Flat Pricing vs. AUM Software Fees</h3>
+              <span class="badge badge-live">PASS (5/5 gates)</span>
+            </div>
+            <div class="reel-specs-line">1080x1920 &middot; 30fps &middot; 34.5s</div>
+            <p class="reel-topic">
+              Contrasts scaling AUM-percentage platform fees against Wylth's ~&#8377;10,000/yr flat pricing, paired with 12,000+ scheme research.
+            </p>
+            <div class="citation-row" aria-label="Cited source notes">
+              <button type="button" class="cite-chip" data-cite-id="context/about-wylth.md">About Wylth</button>
+              <button type="button" class="cite-chip" data-cite-id="wiki/research-360.md">Research 360</button>
+              <button type="button" class="cite-chip" data-cite-id="wiki/white-label-multi-asset.md">White-Label Shelf</button>
+            </div>
+            <div class="reel-card-actions">
+              <button type="button" class="btn btn-secondary btn-sm reel-see-map-btn" data-reel-id="v6">
+                See in map &#8594;
+              </button>
+              <button type="button" class="btn btn-ghost reel-script-btn" data-doc-id="outputs/reel-editorial-3d-roi.md">
+                Read script
+              </button>
+            </div>
+          </article>
+
+          <!-- Reel 3 -->
+          <article class="card reel-card">
+            <div class="reel-player-box">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster.jpg"
+                src="assets/wylth-reel.mp4"
+              >
+                <track kind="captions" src="assets/wylth-reel.vtt" srclang="en-IN" label="English captions" />
+              </video>
+            </div>
+            <div class="reel-meta-row">
+              <h3 class="h4">Replacing 5 Messy MFD Tools with 1 AI</h3>
+              <span class="badge badge-live">PASS (5/5 gates)</span>
+            </div>
+            <div class="reel-specs-line">1080x1920 &middot; 30fps &middot; 36.9s</div>
+            <p class="reel-topic">
+              Moves distributors out of spreadsheets, WhatsApp chases, and separate exchange logins into one unified execution cart and client portal.
+            </p>
+            <div class="citation-row" aria-label="Cited source notes">
+              <button type="button" class="cite-chip" data-cite-id="context/mfd-avatar-pain-points.md">MFD Pain Points</button>
+              <button type="button" class="cite-chip" data-cite-id="wiki/place-order-2.md">Place Order 2.0</button>
+              <button type="button" class="cite-chip" data-cite-id="context/about-wylth.md">About Wylth</button>
+            </div>
+            <div class="reel-card-actions">
+              <button type="button" class="btn btn-secondary btn-sm reel-see-map-btn" data-reel-id="v1">
+                See in map &#8594;
+              </button>
+              <button type="button" class="btn btn-ghost reel-script-btn" data-doc-id="outputs/reel-final.md">
+                Read script
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-next">
+          <a href="#knowledge-map" class="btn btn-ghost">Explore cited notes on the knowledge map &#8594;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How It Works (5 Pre-Populated Disclosure Steps) -->
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>How it works</span>
+            </div>
+            <h2 class="h2" id="how-heading">Five reproducible steps from topic to MP4</h2>
+            <p class="section-sub">
+              Inspect every stage right here. Autoplay pauses when you hover or focus a step, and respects reduced-motion settings.
+            </p>
+          </div>
+          <div class="steps-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="steps-autoplay-btn" aria-pressed="false">
+              Autoplay steps: Off
+            </button>
           </div>
         </div>
 
-        <!-- Interactive 5-Stage Zero-to-One Pipeline Visualizer -->
-        <section class="glass-block" aria-labelledby="pipeline-heading">
-          <div class="block-head-row">
-            <div>
-              <div class="block-kicker">END-TO-END DETERMINISTIC ARCHITECTURE</div>
-              <h2 id="pipeline-heading" class="block-title">Zero-to-One Pipeline Flow</h2>
+        <div class="steps-grid" id="steps-list">
+          <div class="step-card is-active" data-step-idx="0">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num">01</span>
+                <h3 class="h4">Pick topic</h3>
+              </div>
+              <span class="badge badge-gold">Input trigger</span>
             </div>
-            <button type="button" id="btn-pipeline-autoplay" class="autoplay-btn" aria-pressed="true">[ AUTO-PLAY FLOW: ON ]</button>
+            <p class="step-summary-text">
+              Start with one mutual-fund distributor question or run the interactive launcher with a narrative archetype and template choice.
+            </p>
+            <details class="step-details">
+              <summary>Inspect files, inputs &amp; outputs</summary>
+              <div class="step-io-grid">
+                <div>
+                  <div class="step-io-label">Files</div>
+                  <div class="step-io-val mono">start.py, modules/reel_engine.py, brain.config.example.json</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Inputs</div>
+                  <div class="step-io-val">Single MFD topic, archetype choice, and visual template ID</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Outputs</div>
+                  <div class="step-io-val">Normalized topic brief queued for note retrieval</div>
+                </div>
+              </div>
+            </details>
           </div>
 
-          <div class="pipeline-track" role="tablist" aria-label="Pipeline Stages">
-            <button type="button" class="pipe-node" data-stage="0" role="tab" aria-selected="true">
-              <span class="pipe-num">STAGE 01</span>
-              <span class="pipe-name">Portable Setup</span>
-              <span class="pipe-sub">setup.py / /setup</span>
-            </button>
-            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
-            </svg>
-            <button type="button" class="pipe-node" data-stage="1" role="tab" aria-selected="false">
-              <span class="pipe-num">STAGE 02</span>
-              <span class="pipe-name">Topic Trigger</span>
-              <span class="pipe-sub">start.py / /start</span>
-            </button>
-            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
-            </svg>
-            <button type="button" class="pipe-node" data-stage="2" role="tab" aria-selected="false">
-              <span class="pipe-num">STAGE 03</span>
-              <span class="pipe-name">Grounded Wiki Guard</span>
-              <span class="pipe-sub">wiki/ + context/</span>
-            </button>
-            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
-            </svg>
-            <button type="button" class="pipe-node" data-stage="3" role="tab" aria-selected="false">
-              <span class="pipe-num">STAGE 04</span>
-              <span class="pipe-name">3-Hook + Word Sync</span>
-              <span class="pipe-sub">QA + edge-tts lock</span>
-            </button>
-            <svg class="pipe-connector" viewBox="0 0 48 24" aria-hidden="true">
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-wire" />
-              <line x1="2" y1="12" x2="44" y2="12" class="pipe-pulse" />
-            </svg>
-            <button type="button" class="pipe-node" data-stage="4" role="tab" aria-selected="false">
-              <span class="pipe-num">STAGE 05</span>
-              <span class="pipe-name">30fps Render &amp; Sync</span>
-              <span class="pipe-sub">Export/ + brain-data.json</span>
-            </button>
+          <div class="step-card" data-step-idx="1">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num">02</span>
+                <h3 class="h4">Pull verified notes</h3>
+              </div>
+              <span class="badge badge-gold">Grounded memory</span>
+            </div>
+            <p class="step-summary-text">
+              Retrieve only matching product notes and audience pain points from the Wylth wiki, locking both safe claims and banned claims.
+            </p>
+            <details class="step-details">
+              <summary>Inspect files, inputs &amp; outputs</summary>
+              <div class="step-io-grid">
+                <div>
+                  <div class="step-io-label">Files</div>
+                  <div class="step-io-val mono">context/*.md, wiki/index.md, wiki/place-order-2.md, wiki/client-churn-predictor.md, wiki/research-360.md</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Inputs</div>
+                  <div class="step-io-val">Topic keywords and interconnected wikilinks</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Outputs</div>
+                  <div class="step-io-val">Script-safe claims + Do-not-claim exclusion list</div>
+                </div>
+              </div>
+            </details>
           </div>
 
-          <!-- Stage Telemetry Inspector Card -->
-          <div id="stage-telemetry-card" class="stage-telemetry-card" aria-live="polite">
-            <div class="st-top">
-              <span id="st-badge" class="st-badge">STAGE 01 // PORTABLE SETUP</span>
-              <span id="st-cluster-tag" class="st-cluster-tag">BACKGROUND 3D LAYER: CONTROL PLANE</span>
+          <div class="step-card" data-step-idx="2">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num">03</span>
+                <h3 class="h4">Write 3-hook script</h3>
+              </div>
+              <span class="badge badge-gold">Hook craft</span>
             </div>
-            <p id="st-desc" class="st-desc">Loading stage telemetry...</p>
-            <div class="st-meta-grid">
-              <div class="st-meta-item">
-                <div class="st-meta-k">FILES</div>
-                <div id="st-files" class="st-meta-v"></div>
+            <p class="step-summary-text">
+              Align the Visual Hook, Spoken Hook (12 words or fewer), and Title Hook (6 words or fewer) in plain 5th-grade language.
+            </p>
+            <details class="step-details">
+              <summary>Inspect files, inputs &amp; outputs</summary>
+              <div class="step-io-grid">
+                <div>
+                  <div class="step-io-label">Files</div>
+                  <div class="step-io-val mono">references/kallaway-3-hooks-framework.md, .agents/skills/kallaway-hooks/SKILL.md, .agents/skills/wylth-reel-script/SKILL.md</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Inputs</div>
+                  <div class="step-io-val">Grounded Wylth notes + voice rules (no buzzwords)</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Outputs</div>
+                  <div class="step-io-val mono">outputs/reel-&lt;slug&gt;.md (8-beat timestamped table)</div>
+                </div>
               </div>
-              <div class="st-meta-item">
-                <div class="st-meta-k">INPUTS</div>
-                <div id="st-inputs" class="st-meta-v"></div>
+            </details>
+          </div>
+
+          <div class="step-card" data-step-idx="3">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num">04</span>
+                <h3 class="h4">Check every line</h3>
               </div>
-              <div class="st-meta-item">
-                <div class="st-meta-k">OUTPUTS</div>
-                <div id="st-outputs" class="st-meta-v"></div>
+              <span class="badge badge-live">5 QA gates</span>
+            </div>
+            <p class="step-summary-text">
+              Audit word count (85-110 words), duration (30-45s), hook alignment, banned adjectives, and forbidden compliance claims before rendering.
+            </p>
+            <details class="step-details">
+              <summary>Inspect files, inputs &amp; outputs</summary>
+              <div class="step-io-grid">
+                <div>
+                  <div class="step-io-label">Files</div>
+                  <div class="step-io-val mono">scripts/auto_produce_reel.py, .agents/skills/reel-qa-audit/SKILL.md</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Inputs</div>
+                  <div class="step-io-val">Draft storyboard + wiki Do-not-claim guardrails</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Outputs</div>
+                  <div class="step-io-val mono">outputs/qa-&lt;slug&gt;.md (PASS / blocking fail report)</div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="step-card" data-step-idx="4">
+            <div class="step-head">
+              <div class="step-title-group">
+                <span class="step-num">05</span>
+                <h3 class="h4">Render and sync</h3>
+              </div>
+              <span class="badge badge-live">Export &amp; graph</span>
+            </div>
+            <p class="step-summary-text">
+              Synthesize Edge-TTS Indian-English narration with exact word boundaries, animate 30fps motion graphics, verify via ffprobe, and sync this map.
+            </p>
+            <details class="step-details">
+              <summary>Inspect files, inputs &amp; outputs</summary>
+              <div class="step-io-grid">
+                <div>
+                  <div class="step-io-label">Files</div>
+                  <div class="step-io-val mono">scripts/generate_hyperframes_timings.py, scripts/build_hyperframes_reel.py, scripts/build_brain_site.py</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Inputs</div>
+                  <div class="step-io-val mono">outputs/reel-&lt;slug&gt;.md, work/timings.json</div>
+                </div>
+                <div>
+                  <div class="step-io-label">Outputs</div>
+                  <div class="step-io-val mono">Export/&lt;slug&gt;.mp4 + site/brain-data.json</div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Knowledge Map -->
+    <section class="section" id="knowledge-map" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Knowledge map</span>
+            </div>
+            <h2 class="h2" id="map-heading">Ask the Second Brain and inspect cited notes</h2>
+            <p class="section-sub">
+              Every Wylth claim traces back to a note. Ask a question to light cited nodes in gold, click any neuron to read the source, or switch to the accessible List View.
+            </p>
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <div class="map-toolbar">
+            <form id="ask-form" class="ask-form-row" aria-label="Ask Second Brain">
+              <label for="ask-input" class="sr-only">Ask a question grounded in Wylth notes</label>
+              <input
+                type="text"
+                id="ask-input"
+                class="input-field"
+                placeholder="Ask about Wylth pricing math, client churn scoring, Place Order 2.0, or compliance rules..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary" id="ask-submit-btn">Ask</button>
+            </form>
+
+            <div class="prompt-examples" aria-label="Example questions">
+              <button
+                type="button"
+                class="example-btn"
+                data-example="Compare Wylth ₹10,000/yr flat pricing vs 0.15% AUM fee on ₹25 Cr AUM"
+              >
+                Compare &#8377;10,000 flat vs 0.15% AUM on &#8377;25 Cr
+              </button>
+              <button
+                type="button"
+                class="example-btn"
+                data-example="How do Client Churn Predictor and LAMF work together?"
+              >
+                Churn Predictor + LAMF workflow
+              </button>
+              <button
+                type="button"
+                class="example-btn"
+                data-example="What can we claim and not claim about Place Order 2.0?"
+              >
+                Place Order 2.0 guardrails
+              </button>
+            </div>
+
+            <div class="map-controls-bar">
+              <div class="cluster-filters" id="cluster-filters" role="group" aria-label="Filter notes by cluster">
+                <button type="button" class="cluster-chip" data-cluster="all" aria-pressed="true">
+                  <span class="cluster-swatch" style="background: #F1F5F9"></span>
+                  <span>All notes</span>
+                </button>
+              </div>
+
+              <div class="map-utility-group">
+                <div class="search-input-wrap">
+                  <label for="node-search" class="sr-only">Search note titles</label>
+                  <input
+                    type="search"
+                    id="node-search"
+                    class="search-input"
+                    placeholder="Find a note..."
+                    autocomplete="off"
+                  />
+                  <span class="kbd-hint" aria-hidden="true">/</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  id="toggle-list-view-btn"
+                  aria-pressed="false"
+                >
+                  List view
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="reset-graph-btn" title="Press Escape to reset view">
+                  Reset view
+                </button>
               </div>
             </div>
           </div>
-        </section>
 
-        <!-- Two-Column Split: Terminal Simulator + Modular Operations Grid -->
-        <div class="overview-split">
-          <!-- Interactive CLI & Slash-Command Terminal Simulator -->
-          <section class="glass-block terminal-card" aria-labelledby="term-heading">
-            <div class="block-head-row" style="margin-bottom:10px;">
+          <!-- Q&A Grounded Answer Output -->
+          <div class="ask-answer-panel" id="ask-answer-panel" hidden aria-live="polite">
+            <div class="ask-answer-head">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="badge badge-gold" id="ask-engine-badge">Grounded RAG</span>
+                <span class="mono" id="ask-query-echo" style="color:var(--text-secondary);"></span>
+              </div>
+              <button type="button" class="btn btn-ghost" id="ask-close-btn">Dismiss</button>
+            </div>
+            <div class="ask-answer-body md-body" id="ask-answer-body"></div>
+            <div class="drawer-chips" id="ask-cited-chips"></div>
+          </div>
+
+          <!-- 3D WebGL Map Container -->
+          <div class="map-stage-wrap" id="map-stage-wrap">
+            <div class="map-grain" aria-hidden="true"></div>
+            <div id="neural-viewport" aria-label="Interactive 3D knowledge map"></div>
+
+            <!-- Mobile Lazy Gate (<= 768px does not initialize WebGL until tapped) -->
+            <div class="mobile-graph-gate" id="mobile-graph-gate">
+              <svg width="240" height="140" viewBox="0 0 240 140" aria-hidden="true">
+                <g stroke="#4FA3C7" stroke-opacity="0.35" stroke-width="1.2">
+                  <line x1="40" y1="70" x2="110" y2="38" />
+                  <line x1="110" y1="38" x2="185" y2="55" />
+                  <line x1="110" y1="38" x2="120" y2="102" />
+                  <line x1="40" y1="70" x2="120" y2="102" />
+                  <line x1="120" y1="102" x2="195" y2="105" />
+                  <line x1="185" y1="55" x2="195" y2="105" />
+                </g>
+                <circle cx="40" cy="70" r="6" fill="#2BB58E" />
+                <circle cx="110" cy="38" r="9" fill="#56B4E9" />
+                <circle cx="185" cy="55" r="7" fill="#CC79A7" />
+                <circle cx="120" cy="102" r="8" fill="#E69F00" />
+                <circle cx="195" cy="105" r="5" fill="#D55E00" />
+              </svg>
               <div>
-                <div class="block-kicker">PLUG-AND-PLAY CLI WORKFLOWS</div>
-                <h2 id="term-heading" class="block-title">Interactive Terminal Simulator</h2>
+                <h3 class="h4">Interactive 3D knowledge map</h3>
+                <p class="section-sub" style="margin-top:6px;font-size:14px;line-height:20px;">
+                  Load the 3D map on demand, or switch to List view above to browse every note cleanly.
+                </p>
               </div>
+              <button type="button" class="btn btn-primary" id="mobile-load-graph-btn">
+                Tap to explore the knowledge map
+              </button>
             </div>
-            <div class="term-tabs" role="tablist" aria-label="Terminal Modes">
-              <button type="button" class="term-tab" role="tab" data-term="setup" aria-selected="true">$ python setup.py</button>
-              <button type="button" class="term-tab" role="tab" data-term="start" aria-selected="false">$ python start.py</button>
-              <button type="button" class="term-tab" role="tab" data-term="claude" aria-selected="false">$ claude /start</button>
+
+            <div class="graph-tooltip" id="graph-tooltip" hidden>
+              <div class="graph-tooltip-title" id="tooltip-title"></div>
+              <div class="graph-tooltip-meta" id="tooltip-meta"></div>
             </div>
-            <div class="term-window" role="region" aria-label="Simulated Terminal Output">
-              <div class="term-chrome">
-                <span class="term-dot r"></span>
-                <span class="term-dot y"></span>
-                <span class="term-dot g"></span>
-                <span id="term-caption" class="term-caption">wylth-second-brain — bash</span>
+
+            <div class="first-run-toast" id="first-run-toast" hidden>
+              <span id="first-run-caption">Ask the brain anything &#8594;</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="skip-tour-btn" style="min-height:32px;padding:0 10px;">
+                Skip
+              </button>
+            </div>
+
+            <!-- Node Inspector Side Drawer (380px desktop / bottom sheet mobile) -->
+            <aside
+              class="inspector-drawer"
+              id="inspector-drawer"
+              aria-label="Note details"
+              aria-hidden="true"
+            >
+              <div class="drawer-header">
+                <div>
+                  <span class="badge badge-gold" id="drawer-badge">Note</span>
+                  <h3 class="h4" id="drawer-title" style="margin-top:8px;">Select a note</h3>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button
+                    type="button"
+                    class="drawer-close"
+                    id="drawer-expand-btn"
+                    aria-label="Expand or collapse sheet"
+                    title="Expand sheet"
+                  >
+                    &#8597;
+                  </button>
+                  <button
+                    type="button"
+                    class="drawer-close"
+                    id="drawer-close-btn"
+                    aria-label="Close note details"
+                  >
+                    &times;
+                  </button>
+                </div>
               </div>
-              <pre id="term-screen" class="term-screen"></pre>
-            </div>
-          </section>
-
-          <!-- Modular AI OS Operations Grid -->
-          <section class="glass-block" aria-labelledby="ops-heading">
-            <div class="block-head-row" style="margin-bottom:12px;">
-              <div>
-                <div class="block-kicker">BRAIN.CONFIG.JSON // MODULES</div>
-                <h2 id="ops-heading" class="block-title">Modular AI OS Operations</h2>
+              <div class="drawer-body">
+                <div class="drawer-path mono" id="drawer-path"></div>
+                <div class="drawer-stats" id="drawer-stats"></div>
+                <div class="drawer-chips" id="drawer-links-chips"></div>
+                <div class="md-body" id="drawer-md" style="margin-top:16px;"></div>
               </div>
+            </aside>
+          </div>
+
+          <!-- Accessible Keyboard-Navigable List View -->
+          <div class="list-view-panel" id="list-view-panel" hidden>
+            <p class="section-sub" style="margin:0 0 16px;">
+              Accessible directory of all notes in the knowledge graph. Select any item to read its full markdown content and links.
+            </p>
+            <ul class="note-list-ul" id="note-list-ul"></ul>
+          </div>
+        </div>
+
+        <div class="section-next">
+          <a href="#contact" class="btn btn-ghost">Book a live walkthrough of this workflow &#8594;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Grounding & Compliance Guardrails -->
+    <section class="section" id="guardrails" aria-labelledby="guardrails-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Compliance guardrails</span>
             </div>
-            <div class="ops-grid">
-              <article class="ops-card is-active">
-                <div class="ops-head">
-                  <span class="ops-status active">[ACTIVE]</span>
-                  <span class="ops-file">modules/reel_engine.py</span>
-                </div>
-                <h3 class="ops-title">Viral Reel Generator</h3>
-                <p class="ops-copy">Topic &rarr; Wiki retrieval &rarr; Kallaway 3-Hook script &rarr; 5-gate QA audit &rarr; concurrent Edge-TTS + 30fps HyperFrames / Remotion render.</p>
-              </article>
+            <h2 class="h2" id="guardrails-heading">What the system allows—and what it blocks</h2>
+            <p class="section-sub">
+              Every line traces to a verified source note and must pass 5 deterministic QA gates before rendering. Educational content only, not investment advice.
+            </p>
+          </div>
+          <span class="badge badge-live">Human-reviewable</span>
+        </div>
 
-              <article class="ops-card is-active">
-                <div class="ops-head">
-                  <span class="ops-status active">[ACTIVE]</span>
-                  <span class="ops-file">site/ + api/ask.js</span>
-                </div>
-                <h3 class="ops-title">3D Neural Knowledge &amp; RAG OS</h3>
-                <p class="ops-copy">Three.js HDR cortical visualizer paired with note-grounded Groq LLM + zero-key local arithmetic engine and 3-Reel Theater.</p>
-              </article>
+        <div class="guardrails-grid" id="guardrails-grid">
+          <div class="card">
+            <h3 class="h4">Verified claims allowed in scripts</h3>
+            <ul class="guard-list" id="safe-claims-list">
+              <li>
+                <span class="guard-dot-ok" aria-hidden="true"></span>
+                <span>Place Purchase, SIP, STP, SWP, Switch, and Redemption orders across BSE Star MF, NSE MF, and MFU from one cart.</span>
+              </li>
+              <li>
+                <span class="guard-dot-ok" aria-hidden="true"></span>
+                <span>Preview estimated LTCG and STCG tax impact and live XIRR inside the order flow.</span>
+              </li>
+              <li>
+                <span class="guard-dot-ok" aria-hidden="true"></span>
+                <span>Wylth AI scores client redemption likelihood from 0 to 100 so distributors can spot exit risk early.</span>
+              </li>
+              <li>
+                <span class="guard-dot-ok" aria-hidden="true"></span>
+                <span>Screen 12,000+ schemes, compare fund overlap, and launch a branded multi-asset MFD app with LAMF support.</span>
+              </li>
+              <li>
+                <span class="guard-dot-ok" aria-hidden="true"></span>
+                <span>Pricing starts at ~&#8377;10,000/yr flat, not AUM-linked: &ldquo;The platform is ours. The clients are yours.&rdquo;</span>
+              </li>
+            </ul>
+          </div>
 
-              <article class="ops-card is-ready">
-                <div class="ops-head">
-                  <span class="ops-status ready">[PLUGIN READY]</span>
-                  <span class="ops-file">modules/mail_agent.py</span>
-                </div>
-                <h3 class="ops-title">Email Outreach Agent</h3>
-                <p class="ops-copy">Clean SMTP / Gmail plugin stub wired into <code>start.py</code> for compliant MFD campaign drafts grounded in Wylth wiki specs.</p>
-              </article>
+          <div class="card">
+            <h3 class="h4">Do-not-claim blocks enforced by QA gates</h3>
+            <ul class="guard-list" id="blocked-claims-list">
+              <li>
+                <span class="guard-dot-no" aria-hidden="true"></span>
+                <span>Never promise guaranteed mutual fund returns, zero exit loads, or guaranteed tax savings.</span>
+              </li>
+              <li>
+                <span class="guard-dot-no" aria-hidden="true"></span>
+                <span>Never claim 100% prediction accuracy on the 0-100 churn score or invented execution timings in seconds.</span>
+              </li>
+              <li>
+                <span class="guard-dot-no" aria-hidden="true"></span>
+                <span>Never claim automated CA tax filing, personal investment advice, or unverified third-party bank integrations.</span>
+              </li>
+              <li>
+                <span class="guard-dot-no" aria-hidden="true"></span>
+                <span>Block any script above 110 words, outside 30-45s, missing 3-hook alignment, or containing corporate buzzwords.</span>
+              </li>
+              <li>
+                <span class="guard-dot-no" aria-hidden="true"></span>
+                <span>Wylth compliance teams should verify SEBI norms for regulated entities working with content creators before public distribution.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-              <article class="ops-card is-ready">
-                <div class="ops-head">
-                  <span class="ops-status ready">[PLUGIN READY]</span>
-                  <span class="ops-file">modules/voice_agent.py</span>
-                </div>
-                <h3 class="ops-title">Outbound Voice Agent</h3>
-                <p class="ops-copy">Clean Vapi / Twilio interface with Do-Not-Claim pitch builders ready to enable directly in <code>brain.config.json</code>.</p>
-              </article>
+    <!-- 8. System Modules -->
+    <section class="section" id="modules" aria-labelledby="modules-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Architecture modules</span>
             </div>
-          </section>
+            <h2 class="h2" id="modules-heading">Live core and planned outreach slots</h2>
+          </div>
+        </div>
+
+        <div class="modules-grid">
+          <div class="card">
+            <div class="module-top">
+              <h3 class="h4">Grounded Reel Engine</h3>
+              <span class="badge badge-live">Live</span>
+            </div>
+            <p class="module-desc">
+              Turns one MFD topic into a grounded script, runs 5 QA checks, synthesizes Indian-English audio with word timestamps, and renders 30fps vertical video.
+            </p>
+            <div class="module-files mono">modules/reel_engine.py &middot; scripts/auto_produce_reel.py</div>
+          </div>
+
+          <div class="card">
+            <div class="module-top">
+              <h3 class="h4">Knowledge Map &amp; Q&amp;A</h3>
+              <span class="badge badge-live">Live</span>
+            </div>
+            <p class="module-desc">
+              Compiles <!-- STAT_NOTES -->61<!-- /STAT_NOTES --> markdown notes and <!-- STAT_LINKS -->434<!-- /STAT_LINKS --> links into deterministic 3D coordinates and answers questions via server-side RAG.
+            </p>
+            <div class="module-files mono">scripts/build_brain_site.py &middot; site/api/ask.js</div>
+          </div>
+
+          <div class="card">
+            <div class="module-top">
+              <h3 class="h4">Distributor Email Outreach</h3>
+              <span class="badge badge-planned">Planned</span>
+            </div>
+            <p class="module-desc">
+              Documented SMTP interface designed to draft grounded follow-up notes once credentials are configured. Not enabled on public demo deployments.
+            </p>
+            <div class="module-files mono">modules/mail_agent.py</div>
+          </div>
+
+          <div class="card">
+            <div class="module-top">
+              <h3 class="h4">Voice Retention Caller</h3>
+              <span class="badge badge-planned">Planned</span>
+            </div>
+            <p class="module-desc">
+              Documented telephony interface reserved for human-approved retention workflows around churn alerts.
+            </p>
+            <div class="module-files mono">modules/voice_agent.py</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 01 // NEURAL CORE -->
-  <section id="panel-core" class="stage-panel core-overlay-stage" role="tabpanel" aria-labelledby="tab-core">
-    <!-- Left Holographic Control Dock -->
-    <aside class="hud-dock" aria-label="Neural Control Dock">
-      <div>
-        <div class="hud-section-title">
-          <span>Ask Second Brain</span>
-          <span style="color:#64748B;">[ / ]</span>
+    <!-- 9. For Builders -->
+    <section class="section" id="builders" aria-labelledby="builders-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>For builders</span>
+            </div>
+            <h2 class="h2" id="builders-heading">Reproducible pipeline and stack credits</h2>
+            <p class="section-sub">
+              Pre-rendered CLI transcript and core toolchain powering script validation, audio sync, and rendering.
+            </p>
+          </div>
         </div>
-        <div class="ai-status-row">
-          <span id="ai-engine-status" class="ai-status-pill is-local">LOCAL RAG ENGINE</span>
-        </div>
-        <div class="ask-row">
-          <input id="ask-input" class="hud-search" type="search" placeholder="Ask wiki, AUM math, LAMF..." aria-label="Ask Second Brain" />
-          <button type="button" id="ask-btn" class="ask-btn">ASK</button>
-        </div>
-        <div class="quick-chips" role="group" aria-label="Quick Demo Queries">
-          <button type="button" class="quick-chip" data-query="Compare Wylth ₹10,000/yr flat pricing vs 0.15% AUM fee on ₹25 Cr AUM">₹25 Cr AUM Fee vs Wylth Math</button>
-          <button type="button" class="quick-chip" data-query="How do Client Churn Predictor and LAMF work together?">How Churn Predictor + LAMF Works</button>
-          <button type="button" class="quick-chip" data-query="Summarize the Four Cs architecture in this Second Brain">Summarize Four Cs Architecture</button>
-        </div>
-      </div>
 
-      <div>
-        <div class="hud-section-title">3D Topology Layout</div>
-        <div class="btn-grid-3" role="group" aria-label="3D Graph Layouts">
-          <button type="button" class="hud-btn layout-btn" data-layout="CORTICAL" aria-pressed="true">
-            <span>CORTICAL BRAIN</span><span style="color:#00F0FF;">01</span>
-          </button>
-          <button type="button" class="hud-btn layout-btn" data-layout="REACTOR" aria-pressed="false">
-            <span>J.A.R.V.I.S. REACTOR</span><span style="color:#FFB020;">02</span>
-          </button>
-          <button type="button" class="hud-btn layout-btn" data-layout="GALAXY" aria-pressed="false">
-            <span>SEMANTIC GALAXY</span><span style="color:#A855F7;">03</span>
-          </button>
-        </div>
-      </div>
+        <div class="builders-grid">
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <div class="terminal-tabs" role="tablist" aria-label="CLI examples">
+                <button type="button" class="term-tab" role="tab" aria-selected="true" data-term="auto">auto_produce_reel.py</button>
+                <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="start">start.py</button>
+                <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="setup">setup.py</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-cli-btn">Copy</button>
+            </div>
+            <pre class="terminal-pre" id="terminal-output">$ .\.venv\Scripts\python.exe scripts/auto_produce_reel.py --topic "Stop client redemptions and grow SIPs" --sync-brain
+[1/5] Grounded Retrieval   -> matched 6 notes (client-churn-predictor, white-label-multi-asset, place-order-2)
+[2/5] Kallaway 3-Hook Lock -> visual=AUM outflow curve | spoken=10 words | title="Why Best Clients Leave Quietly"
+[3/5] 5-Gate QA Audit      -> PASS (96 words, 33.0s, 0 buzzwords, 0 Do-not-claim violations)
+[4/5] Audio + 30fps Render -> Export/wylth-stop-redemptions-v3.mp4 verified (1080x1920, 30fps, AAC stereo)
+[5/5] Knowledge Map Sync   -> site/brain-data.json rebuilt + SSR proof counters updated</pre>
+          </div>
 
-      <div>
-        <div class="hud-section-title">Layer Filters</div>
-        <div id="cluster-filters" class="chip-wrap" role="group" aria-label="Filter clusters"></div>
-      </div>
-
-      <div>
-        <div class="hud-section-title">Simulate Neural Firing</div>
-        <div class="btn-grid-3">
-          <button type="button" class="hud-btn trace-btn" data-trace="TRACE_01">
-            <span>TRACE 01 // REEL PIPELINE</span><span style="color:#10B981;">RUN</span>
-          </button>
-          <button type="button" class="hud-btn trace-btn" data-trace="TRACE_02">
-            <span>TRACE 02 // ZERO-HALLUCINATION</span><span style="color:#38BDF8;">RUN</span>
-          </button>
-          <button type="button" class="hud-btn trace-btn" data-trace="TRACE_03">
-            <span>TRACE 03 // BIKE METHOD LOOP</span><span style="color:#FF3B5C;">RUN</span>
-          </button>
-        </div>
-        <div id="trace-log" class="trace-log" style="margin-top:8px;">
-          [SYS] Ready. Click any neuron or launch a pipeline trace.
+          <div class="card">
+            <h3 class="h4">Built on</h3>
+            <p class="section-sub" style="margin-top:6px;font-size:15px;line-height:22px;">
+              Built using Nate Herk's Four Cs layout, Karpathy's wikilink pattern, and Kallaway's 3-hook alignment method.
+            </p>
+            <ul class="credits-list">
+              <li><span>Agent orchestration</span><span class="mono">Claude Code &amp; Antigravity</span></li>
+              <li><span>Video rendering</span><span class="mono">HyperFrames &amp; Remotion</span></li>
+              <li><span>Motion &amp; 3D graph</span><span class="mono">GSAP &amp; Three.js</span></li>
+              <li><span>Voiceover timing</span><span class="mono">Edge-TTS WordBoundary</span></li>
+              <li><span>Grounded Q&amp;A API</span><span class="mono">Groq via /api/ask</span></li>
+            </ul>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="dock-footer">
-        <button type="button" id="btn-orbit" class="hud-btn" aria-pressed="true">
-          <span>ORBIT</span><span>ON</span>
-        </button>
-        <button type="button" id="btn-reset" class="hud-btn">
-          <span>RESET</span><span>CAM</span>
-        </button>
+    <!-- 10. About & Walkthrough Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>About &amp; walkthrough</span>
+            </div>
+            <h2 class="h2" id="contact-heading">See the Wylth AI implementation live</h2>
+            <p class="section-sub" style="margin-top:12px;">
+              Built by Pranit Patil as a human-reviewable Second Brain and grounded content pipeline for Wylth (by A3 Tech). Inspect the full prompt history inside the knowledge map or request a guided walkthrough.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;">
+            <a
+              href="https://www.wylth.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Book a walkthrough at wylth.com
+            </a>
+            <a
+              href="https://github.com/0xbeastano/second-brain-os-system"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              View source on GitHub
+            </a>
+          </div>
+        </div>
       </div>
-    </aside>
+    </section>
+  </main>
 
-    <div class="hud-status-bar">
-      Drag: Orbit &bull; Scroll: Zoom &bull; Click Neuron: Shockwave &amp; Inspect
-    </div>
-
-    <!-- Right Frosted Glass Inspector Drawer -->
-    <aside id="inspector-drawer" class="inspector-drawer" aria-label="Holographic Node Inspector">
-      <div class="corner-tl"></div>
-      <div class="corner-tr"></div>
-      <div class="corner-bl"></div>
-      <div class="corner-br"></div>
-
-      <div class="drawer-head">
+  <!-- 11. Compliance & Risk Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <span id="drawer-badge" class="drawer-badge">LAYER</span>
-          <h2 id="drawer-title" class="drawer-title">Select Neuron</h2>
-          <div id="drawer-path" class="drawer-path"></div>
-        </div>
-        <button type="button" id="drawer-close" class="close-btn" aria-label="Close inspector">&times;</button>
-      </div>
-
-      <div class="drawer-scroll">
-        <div id="query-answer-box" class="query-answer-card" hidden></div>
-        <div id="drawer-stats" style="font-family:var(--mono);font-size:11px;color:#94A3B8;"></div>
-        <div class="synapse-group-title">Outgoing Synapses</div>
-        <div id="syn-outgoing" class="synapse-wrap"></div>
-        <div class="synapse-group-title">Incoming Synapses</div>
-        <div id="syn-incoming" class="synapse-wrap"></div>
-        <div id="drawer-md" class="md-body"></div>
-      </div>
-    </aside>
-  </section>
-
-  <!-- 02 // REEL THEATER & ARTIFACTS -->
-  <section id="panel-theater" class="stage-panel theater-overlay-stage" role="tabpanel" aria-labelledby="tab-theater" hidden>
-    <div class="theater-scroll">
-      <div class="theater-container">
-        <div id="four-cs-grid" class="cs-grid"></div>
-
-        <div class="theater-split">
-          <div class="reel-bezel">
-            <div class="artifact-tablist" role="tablist" aria-label="Reel Version" style="width:100%;padding:0 4px;flex-wrap:wrap;gap:2px;">
-              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v7" aria-selected="true" style="padding:10px 10px;font-size:11px;">V7 // Word-Synced + Lenis V3</button>
-              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v5" aria-selected="false" style="padding:10px 10px;font-size:11px;">V5 // Live Graphs + Three.js</button>
-              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v6" aria-selected="false" style="padding:10px 10px;font-size:11px;">V6 // Editorial 3D Tactile</button>
-              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v4" aria-selected="false" style="padding:10px 10px;font-size:11px;">V4 // HyperFrames 30fps (Beat Big Firms)</button>
-              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v1" aria-selected="false" style="padding:10px 10px;font-size:11px;">V1 // Apple Studio OS</button>
-              <button type="button" class="artifact-tab reel-switch-tab" role="tab" data-reel="v3" aria-selected="false" style="padding:10px 10px;font-size:11px;">V3 // Spatial-Glass 3D</button>
-            </div>
-            <div class="reel-screen">
-              <video id="reel-video" controls playsinline preload="metadata" poster="assets/poster-v3-sync.jpg" src="assets/wylth-stop-redemptions-v3.mp4"></video>
-            </div>
-            <div>
-              <div id="video-title" style="font-size:15px;font-weight:760;">Stop Client Redemptions &amp; Grow SIPs (Word-Synced + Lenis Scroll V3)</div>
-              <div id="video-specs" style="font-family:var(--mono);font-size:11px;color:#94A3B8;margin-top:4px;">Loading telemetry...</div>
-            </div>
+          <div class="brand-mark" style="min-height:auto;margin-bottom:8px;">
+            <span class="brand-emblem" aria-hidden="true">W</span>
+            <span>Wylth Second Brain</span>
           </div>
-
-          <div class="artifact-pane">
-            <div class="artifact-tablist" role="tablist" aria-label="Artifact Documents">
-              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-how-wylth-ai-helps-mfds-stop-client-redemptions-and-grow-sips-obsidian_jarvis.md" aria-selected="true">reel-live-graphs.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/qa-how-wylth-ai-helps-mfds-stop-client-redemptions-and-grow-sips-obsidian_jarvis.md" aria-selected="false">qa-live-graphs.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-editorial-3d-roi.md" aria-selected="false">reel-editorial-3d-roi.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-beat-big-firms.md" aria-selected="false">reel-beat-big-firms.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/qa-beat-big-firms.md" aria-selected="false">qa-beat-big-firms.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-churn-aum-v3.md" aria-selected="false">reel-churn-v3.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="outputs/reel-final.md" aria-selected="false">reel-final.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="MASTER-SYSTEM-PLANNER.md" aria-selected="false">MASTER-SYSTEM-PLANNER.md</button>
-              <button type="button" class="artifact-tab" role="tab" data-doc="prompts/prompt-log.md" aria-selected="false">prompt-log.md</button>
-            </div>
-            <div class="artifact-body">
-              <div id="artifact-md" class="md-body" role="tabpanel" tabindex="0" style="border-top:none;margin-top:0;padding-top:0;"></div>
-            </div>
-          </div>
+          <p class="footer-disclaimer">
+            <strong>Educational content, not investment advice.</strong> Product facts and workflow metrics reflect verified internal notes stored in this repository and remain human-reviewable prior to publication.
+          </p>
+          <p class="footer-disclaimer">
+            <strong>Mutual Fund Disclosure:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully.
+          </p>
+          <p class="footer-disclaimer">
+            <strong>Q&amp;A Privacy Notice:</strong> Queries entered in the Knowledge Map Q&amp;A bar are processed by <span class="mono">/api/ask</span> against public product notes; do not enter client PII, PAN numbers, or sensitive portfolio credentials.
+          </p>
         </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="#sample-reels">Sample reels</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#knowledge-map">Knowledge map</a>
+          <a href="#guardrails">Guardrails</a>
+          <a href="#builders">For builders</a>
+          <a href="https://www.wylth.com" target="_blank" rel="noopener noreferrer">wylth.com</a>
+        </nav>
       </div>
     </div>
-  </section>
+  </footer>
 
   <script type="module" src="js/hud-controller.js"></script>
 </body>
