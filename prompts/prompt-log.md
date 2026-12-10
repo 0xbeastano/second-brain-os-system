@@ -541,3 +541,15 @@ Tracks prompts, system setup, and Bike Method iterations for Pranit's Wylth Cont
 - **Verification (Playwright Desktop `1440x900` & Mobile `390x844`):**
   - `SSR HTML CHECK: PASS` (`en-IN`, `61` notes, `434` links, zero `0`s, zero `"0 Hallucinations"`).
   - `DESKTOP_MOBILE_AUDIT: PASS` (`list=61`, `chips=6`, `mobile_pre_canvas=0` before tap, `mobile_post_canvas=1` after tap, zero horizontal overflow, visually inspected `build/site_midnight_desktop.png`, `build/site_midnight_desktop_hero.png`, `build/site_midnight_map_ask.png`, `build/site_midnight_mobile_full.png`).
+
+
+---
+
+## Prompt 38 — Restore Previous 3D Neural Core UI/UX & Default Page with Midnight Ledger Colors
+- **Date:** 2026-12-10
+- **Action:**
+  1. Reverted `site/index.html`, `site/css/jarvis-hud.css`, `site/js/neural-engine.js`, `site/js/hud-controller.js`, and `scripts/build_brain_site.py` back to the pre-overhaul layout (`1117343`) so the exact previous 3D node-by-node Second Brain view (Cortical Brain / Reactor / Galaxy topologies, faceted icosahedrons, curved bezier synapses, traveling pulses, shockwaves, floating HUD dock, and Inspector Drawer) is preserved intact and `01 // NEURAL CORE` remains the default landing view.
+  2. Applied **ONLY the Midnight Ledger institutional color palette & typography** onto the restored UI (`#0A0F1C` navy bg, `#111827` / `#1A2234` surfaces, `#263045` borders, `#F1F5F9` / `#A8B3C7` text, `#D4A853` Institutional Warm Gold primary accents, `#4FA3C7` secondary slate-blue, `#3FB68B` emerald, `#E5675F` crimson, `#7DB4FF` focus rings, `#070B16` Three.js backdrop, and `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` fonts), while preserving `site/vercel.json`, `site/api/ask.js`, and all verified `.mp4` videos.
+- **Verification:**
+  - `.\.venv\Scripts\python.exe scripts\build_brain_site.py`: `61 nodes, 434 links, video=11.93 MB`.
+  - Playwright audit (`build/reverted_core_default.png`, `build/reverted_core_ask.png`, `build/reverted_overview.png`, `build/reverted_theater.png`): `REVERTED_MIDNIGHT_AUDIT: PASS (telemetry='61 NEURONS • 434 SYNAPSES • HDR BLOOM', core_default=True)`, `ERRORS: []`.
