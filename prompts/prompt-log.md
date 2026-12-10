@@ -507,3 +507,11 @@ Tracks prompts, system setup, and Bike Method iterations for Pranit's Wylth Cont
   - Rendered `Export/wylth-stop-redemptions-v3.mp4` (`7` beats, `90` words, `33.00s @ 30fps`, `1080x1920`, `h264 + aac`, `12,509,849` bytes verified via `ffprobe`; watched full video + `contact-sheet.jpg` directly via `read_file`).
   - `npx.cmd hyperframes lint`: `0 errors, 0 warnings`; `npx.cmd hyperframes check --safe-zone reels --json` (`48129831-3483-4b8e-a605-8c0881fff6df.json`): `ok: true`, `0` errors across lint, runtime, layout, and audio (`8` layout warnings only on top kickers `y=217–264`, `<28px` UI badge text, and `1.93s` closing URL hold).
   - Rebuilt `site/brain-data.json` (`61 nodes, 434 links`).
+
+---
+
+## Prompt 35 — Separate Full-OS GitHub Repo (`os-origin` / `0xbeastano/second-brain-os-system`)
+- **Action:**
+  1. **Security & Hygiene Audit (`.gitignore`):** Updated `.gitignore` to strictly exclude `.env`, `.env.*`, `brain.config.json`, `.venv/`, `node_modules/`, `build/`, `_tmp*/`, `work/ref-frames/`, `remotion-studio/`, `FINAL-SUBMIT/`, `Export/`, `Raw Footage/`, and all `*.mp4` / `*.zip` binaries (>25 MB prevention + secret-free tree). Confirmed `AGENTS.md` / `CLAUDE.md` SHA-256 parity and `.claude/skills/` mirror parity across core skills.
+  2. **Dedicated Remote & Push (`os-origin`):** Created public GitHub repository `https://github.com/0xbeastano/second-brain-os-system`, initialized root Git (`main`), added dedicated remote `os-origin` (`https://github.com/0xbeastano/second-brain-os-system.git`) without altering the standalone `site/` Vercel repo (`0xbeastano/wylth-second-brain`), and pushed commit `2f30799446471d57f014cf3200cccae66004ead6` (`"feat: complete portable AI Second Brain & multi-engine beat/reel OS"`).
+- **Verification:** Verified `git remote -v` and `git ls-remote os-origin` cleanly reflect `main`.
