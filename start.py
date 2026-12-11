@@ -95,7 +95,7 @@ def prompt_reel_inputs() -> tuple[str, str, str]:
     print("\nChoose the video editing template for this reel:")
     for _, meta in EDITING_TEMPLATES.items():
         print(f"  [{meta['choice']}] {meta['short']} — {meta['desc']}")
-    template_choice = input("Select editing template [1-7, default: 6]: ").strip() or "6"
+    template_choice = input("Select editing template [1-9, default: 6]: ").strip() or "6"
     return topic, angle_choice, template_choice
 
 

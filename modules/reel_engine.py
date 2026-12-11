@@ -92,8 +92,8 @@ EDITING_TEMPLATES: dict[str, dict] = {
     },
     "obsidian_jarvis": {
         "choice": "2",
-        "short": "T2 // Dark Obsidian J.A.R.V.I.S. HUD",
-        "desc": "#02040A void, cyan/gold HUD frames, laser scan sweep, telemetry counters",
+        "short": "T2 // Obsidian Private Wealth (S1 Recommended)",
+        "desc": "#0B0E14->#0F141E + 24px dot-matrix, #151B28 cards, #C8A96A gold, #E5484D pain, 4px @y260 progress",
         "layouts": [
             "construction_grid",
             "laser_scan",
@@ -169,6 +169,34 @@ EDITING_TEMPLATES: dict[str, dict] = {
             "bento_kpi",
             "stamp_slam",
             "cta_search",
+        ],
+    },
+    "ivory_advisory": {
+        "choice": "8",
+        "short": "T8 // Ivory Advisory (S2 Light Clean)",
+        "desc": "#F7F6F2 warm ivory, 32px arch grid, #FCFBF9 cards, #0F4C81 navy CTA, DM Sans + IBM Plex Mono",
+        "layouts": [
+            "aum_leak_hook",
+            "versus_depth",
+            "laser_scan",
+            "compounding_dual",
+            "pitch_whatsapp",
+            "obsidian_price",
+            "whitelabel_brand",
+        ],
+    },
+    "sovereign_pulse": {
+        "choice": "9",
+        "short": "T9 // Sovereign Pulse (S3 Modern Fintech)",
+        "desc": "#132238->#0A1118 dark radial, #8B5CF6 AI violet + #F97316 orange CTA, Space Grotesk + gradient progress",
+        "layouts": [
+            "aum_leak_hook",
+            "versus_depth",
+            "laser_scan",
+            "compounding_dual",
+            "pitch_whatsapp",
+            "obsidian_price",
+            "whitelabel_brand",
         ],
     },
 }

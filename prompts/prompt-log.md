@@ -553,3 +553,17 @@ Tracks prompts, system setup, and Bike Method iterations for Pranit's Wylth Cont
 - **Verification:**
   - `.\.venv\Scripts\python.exe scripts\build_brain_site.py`: `61 nodes, 434 links, video=11.93 MB`.
   - Playwright audit (`build/reverted_core_default.png`, `build/reverted_core_ask.png`, `build/reverted_overview.png`, `build/reverted_theater.png`): `REVERTED_MIDNIGHT_AUDIT: PASS (telemetry='61 NEURONS • 434 SYNAPSES • HDR BLOOM', core_default=True)`, `ERRORS: []`.
+
+
+---
+
+## Prompt 39 — Integrate `ReelDesign Engine` (`WYLTH_REELDESIGN_ENGINE_SPEC_V1`: `S1`/`S2`/`S3` + `@y260` Progress Bar)
+- **Date:** 2026-12-11
+- **Action:**
+  1. **New Skill (`.agents/skills/reel-design-engine/SKILL.md` & `.claude/skills/reel-design-engine/SKILL.md`):** Codified semantic color psychology (`Neutral Base`, `Problem`, `Solution`, `Highlight/Pricing`, `Tech/AI`, `CTA`), strict rules (never green for fees/costs, never gold for errors, single-polarity cards with zero white flashes), 3 complete visual systems (`S1_RECOMMENDED`: `Obsidian Private Wealth`, `S2`: `Ivory Advisory`, `S3`: `Sovereign Pulse`), `@y260` global `4px` progress bar, compact brand kit, AI background prompt, and series consistency rules.
+  2. **Engine Upgrade (`scripts/build_hyperframes_reel.py`):** Refined `obsidian_jarvis` (`S1`) to `#0B0E14 -> #0F141E` (`160deg`) + `24px` dot-matrix `@3%` + `2.5%` film grain + `#151B28`/`#111622` surfaces + `#E5484D`/`#F87171` problem ink; added `ivory_advisory` (`S2`: `#F7F6F2`, `32px` architectural grid, `#FCFBF9`, `#0F4C81` CTA, `DM Sans` + `IBM Plex Mono`) and `sovereign_pulse` (`S3`: radial `#132238 -> #0A1118`, `micro-mesh`, `#8B5CF6` AI violet, `#F97316` CTA, `Space Grotesk`); implemented `build_progress_scene()` rendering `compositions/progress.html` (`4px @y260` linear progress bar `data-track-index="5"`).
+  3. **Launcher & Parity Updates:** Registered `T8 // ivory_advisory` and `T9 // sovereign_pulse` across `modules/reel_engine.py`, `start.py` (`[1-9]`), `scripts/build_brain_site.py` (`CORE_SKILL_NAMES`), `AGENTS.md`, `CLAUDE.md` (matching SHA-256), `.agents/workflows/start.md`, `.claude/commands/start.md`, `.agents/skills/viral-reel-scaler/SKILL.md`, and `.claude/skills/viral-reel-scaler/SKILL.md`.
+- **Verification:**
+  - `.\.venv\Scripts\python.exe -m py_compile` passed (`exit 0`).
+  - `start.py --dry-run` verified both `--template 8` (`ivory_advisory`, 8 beats, 96w, 6/6 QA checks PASS) and `--template 9` (`sovereign_pulse`, 9 beats, 98w, 6/6 QA checks PASS).
+  - `build_hyperframes_reel.py` + `npx.cmd hyperframes lint` (`0 errors`) + `npx.cmd hyperframes check --safe-zone reels --json` (`064fb78c-2d99-4c0d-a527-62618ca77d96.json`: `ok: true`, `0` errors across lint, runtime, layout, and audio).

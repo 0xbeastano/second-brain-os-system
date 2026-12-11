@@ -22,6 +22,7 @@ CORE_SKILL_NAMES = {
     "viral-reel-scaler",
     "viral-reel-studio",
     "react-bits-three-lenis",
+    "reel-design-engine",
     "apple-motion",
     "apple-design",
     "launch-video",

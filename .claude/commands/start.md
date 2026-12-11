@@ -14,14 +14,16 @@ description: Launch Wylth AI OS operations with per-video dynamic Script Archety
      3. `Speed & Consolidation Demo` (6 beats)
      4. `Financial Math & ROI Breakdown` (9 beats)
      5. `Auto-Rotate (Smart Variation)` — picks a different archetype than the last entry in `prompts/prompt-log.md`
-   - **Prompt 3 — Per-Video Editing Template Selector (`--template 1..7`):**
+   - **Prompt 3 — Per-Video Editing Template Selector (`--template 1..9`):**
      1. `T1 // Apple Keynote Studio` (`apple_studio`)
-     2. `T2 // Dark Obsidian J.A.R.V.I.S. HUD` (`obsidian_jarvis`)
+     2. `T2 // Obsidian Private Wealth (S1 Recommended)` (`obsidian_jarvis`)
      3. `T3 // Spatial Glass 3D (Skedul Style)` (`spatial_glass_3d`)
      4. `T4 // Kinetic Typography & Cobalt Flash` (`kinetic_flash`)
      5. `T5 // Hybrid B-Roll + Motion Overlay` (`hybrid_broll`)
      6. `T6 // Dynamic Auto-Remix` (`auto_remix` — avoids repeating previous template & layout sequence)
      7. `T7 // Editorial 3D Tactile` (`editorial_slab` — `#F2EFE7` cream canvas, extruded 3D `slab()` cards, `*word*` skewed highlighter marker sweeps, chrome SVG floaters + grain, `versus_depth`, `odometer_ring`, `stamp_slam`)
+     8. `T8 // Ivory Advisory (S2 Light Clean)` (`ivory_advisory` — `#F7F6F2` warm ivory, `32px` grid, `#0F4C81` CTA, `DM Sans` + `IBM Plex Mono`)
+     9. `T9 // Sovereign Pulse (S3 Modern Fintech)` (`sovereign_pulse` — `#132238->#0A1118` radial, `#8B5CF6` AI violet, `#F97316` CTA, `Space Grotesk`)
 3. Dry-run preview example:
    ```powershell
    python start.py --dry-run --topic "<topic>" --angle 2 --template 2

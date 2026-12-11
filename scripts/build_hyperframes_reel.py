@@ -51,31 +51,121 @@ TEMPLATE_THEMES = {
         "id": "obsidian_jarvis",
         "is_dark": True,
         "is_obsidian_wealth": True,
-        "canvas_bg": "#0B0E14",
-        "surface_bg": "#131822",
-        "surface_alt": "#1A2130",
+        "html_bg": "#0B0E14",
+        "canvas_bg": "linear-gradient(160deg, #0B0E14 0%, #0F141E 60%, #0B0E14 100%)",
+        "surface_bg": "#151B28",
+        "surface_alt": "#111622",
         "text_main": "#F4F6FA",
-        "text_sub": "#94A3B8",
+        "text_sub": "#9CA8BC",
         "accent": "#C8A96A",
         "accent_2": "#3B82F6",
+        "accent_ai": "#3B82F6",
         "marker": "#C8A96A",
-        "hot": "#EF4444",
+        "marker_ink": "#0B0E14",
+        "hot": "#E5484D",
         "ok": "#22C55E",
         "ok_text": "#4ADE80",
         "ok_bg": "rgba(34,197,94,0.14)",
-        "err": "#EF4444",
-        "err_text": "#FCA5A5",
-        "err_bg": "rgba(239,68,68,0.14)",
+        "err": "#E5484D",
+        "err_text": "#F87171",
+        "err_bg": "rgba(229,72,77,0.14)",
         "warn": "#FBBF24",
-        "glow_a": "rgba(200,169,106,0.10)",
+        "cta_bg": "#C8A96A",
+        "cta_text": "#0B0E14",
+        "glow_a": "rgba(200,169,106,0.08)",
         "glow_b": "rgba(59,130,246,0.08)",
-        "cap_bg": "rgba(19, 24, 34, 0.88)",
+        "cap_bg": "rgba(17, 22, 34, 0.90)",
         "cap_text": "#F4F6FA",
         "cap_active": "#C8A96A",
         "tracking": "-0.025em",
         "perspective": "1200px",
         "border": "1px solid rgba(255,255,255,0.08)",
         "border_accent": "1px solid rgba(200,169,106,0.35)",
+        "display_font": "'Plus Jakarta Sans', 'Inter', 'Mukta', sans-serif",
+        "mono_font": "'JetBrains Mono', 'Mukta', monospace",
+        "texture_mode": "dot_matrix",
+        "progress_track": "rgba(255,255,255,0.08)",
+        "progress_fill": "#C8A96A",
+    },
+    "ivory_advisory": {
+        "id": "ivory_advisory",
+        "is_dark": False,
+        "is_obsidian_wealth": False,
+        "html_bg": "#F7F6F2",
+        "canvas_bg": "#F7F6F2",
+        "surface_bg": "#FCFBF9",
+        "surface_alt": "#ECEAE3",
+        "text_main": "#0F172A",
+        "text_sub": "#475569",
+        "accent": "#0F4C81",
+        "accent_2": "#15803D",
+        "accent_ai": "#0D9488",
+        "marker": "#DBEAFE",
+        "marker_ink": "#0F4C81",
+        "hot": "#DC2626",
+        "ok": "#15803D",
+        "ok_text": "#15803D",
+        "ok_bg": "#ECFDF5",
+        "err": "#DC2626",
+        "err_text": "#DC2626",
+        "err_bg": "#FEE2E2",
+        "warn": "#B45309",
+        "cta_bg": "#0F4C81",
+        "cta_text": "#FCFBF9",
+        "glow_a": "rgba(13,148,136,0.10)",
+        "glow_b": "rgba(15,76,129,0.08)",
+        "cap_bg": "rgba(15, 23, 42, 0.92)",
+        "cap_text": "#FCFBF9",
+        "cap_active": "#93C5FD",
+        "tracking": "-0.02em",
+        "perspective": "1200px",
+        "border": "1px solid #E2E0D8",
+        "border_accent": "1px solid rgba(15,76,129,0.28)",
+        "display_font": "'DM Sans', 'Inter', 'Mukta', sans-serif",
+        "mono_font": "'IBM Plex Mono', 'JetBrains Mono', 'Mukta', monospace",
+        "texture_mode": "arch_grid",
+        "progress_track": "#E2E0D8",
+        "progress_fill": "#0F4C81",
+    },
+    "sovereign_pulse": {
+        "id": "sovereign_pulse",
+        "is_dark": True,
+        "is_obsidian_wealth": True,
+        "html_bg": "#0A1118",
+        "canvas_bg": "radial-gradient(circle at 50% 10%, #132238 0%, #0A1118 75%)",
+        "surface_bg": "rgba(22, 36, 51, 0.85)",
+        "surface_alt": "#0E1722",
+        "text_main": "#F1F5F9",
+        "text_sub": "#94A3B8",
+        "accent": "#F59E0B",
+        "accent_2": "#10B981",
+        "accent_ai": "#8B5CF6",
+        "marker": "#8B5CF6",
+        "marker_ink": "#FFFFFF",
+        "hot": "#F43F5E",
+        "ok": "#10B981",
+        "ok_text": "#34D399",
+        "ok_bg": "rgba(16,185,129,0.16)",
+        "err": "#F43F5E",
+        "err_text": "#FDA4AF",
+        "err_bg": "rgba(244,63,94,0.16)",
+        "warn": "#F59E0B",
+        "cta_bg": "#F97316",
+        "cta_text": "#0A1118",
+        "glow_a": "rgba(139,92,246,0.12)",
+        "glow_b": "rgba(16,185,129,0.10)",
+        "cap_bg": "rgba(10, 17, 24, 0.92)",
+        "cap_text": "#F1F5F9",
+        "cap_active": "#F97316",
+        "tracking": "-0.025em",
+        "perspective": "1200px",
+        "border": "1px solid rgba(148,163,184,0.16)",
+        "border_accent": "1px solid rgba(249,115,22,0.45)",
+        "display_font": "'Space Grotesk', 'Plus Jakarta Sans', 'Mukta', sans-serif",
+        "mono_font": "'JetBrains Mono', 'Mukta', monospace",
+        "texture_mode": "micro_mesh",
+        "progress_track": "rgba(148,163,184,0.16)",
+        "progress_fill": "linear-gradient(90deg, #8B5CF6 0%, #F97316 100%)",
     },
     "spatial_glass_3d": {
         "is_dark": False,
@@ -190,13 +280,15 @@ def build_shared_css(theme: dict) -> str:
         )
     )
     head_extrude = css_extrude(6, theme.get("side", "#CFC7B8")) if is_ed else "none"
-    display_font = (
+    display_font = theme.get("display_font") or (
         "'Bricolage Grotesque', 'Inter', 'Mukta', sans-serif"
         if is_ed
         else ("'Plus Jakarta Sans', 'Inter', 'Mukta', sans-serif" if is_obs else "'Inter', 'Mukta', sans-serif")
     )
+    mono_font = theme.get("mono_font") or "'JetBrains Mono', 'Mukta', monospace"
+    marker_ink = theme.get("marker_ink", "#111111")
     return f"""
-  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@500;700&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
   :root {{
     --canvas-bg: {theme['canvas_bg']};
     --surface-bg: {theme['surface_bg']};
@@ -275,6 +367,28 @@ def build_shared_css(theme: dict) -> str:
     background: linear-gradient(180deg, rgba(2,6,18,0.82) 0%, rgba(6,11,24,0.62) 48%, rgba(2,6,18,0.90) 100%);
     pointer-events: none;
   }}
+  .tex-dot-matrix {{
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }}
+  .tex-arch-grid {{
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }}
+  .tex-micro-mesh {{
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.22) 100%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 18px);
+    pointer-events: none;
+  }}
   .safe-stage {{
     position: absolute;
     left: 80px;
@@ -289,7 +403,7 @@ def build_shared_css(theme: dict) -> str:
     transform-style: preserve-3d;
   }}
   .kicker {{
-    font-family: 'JetBrains Mono', 'Mukta', monospace;
+    font-family: {mono_font};
     font-size: 24px;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -333,7 +447,7 @@ def build_shared_css(theme: dict) -> str:
   .hl-txt {{
     position: relative;
     z-index: 1;
-    color: #111111;
+    color: {marker_ink};
     text-shadow: none;
   }}
   .float-card {{
@@ -469,7 +583,21 @@ def bg_backdrop_html(theme: dict, broll_src: str | None = None, comp_id: str = "
         '<div class="glow-tr" data-layout-allow-overflow></div>',
         '<div class="glow-bl" data-layout-allow-overflow></div>',
     ]
-    if not theme.get("is_dark", False):
+    tex_mode = theme.get("texture_mode", "")
+    if tex_mode == "dot_matrix":
+        parts.append(
+            f"""<div class="tex-dot-matrix" data-layout-ignore></div>
+            <svg class="film-grain" style="opacity:0.025;" width="1080" height="1920" data-layout-ignore>
+              <filter id="{comp_id}-fg"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" /></filter>
+              <rect width="1080" height="1920" filter="url(#{comp_id}-fg)" />
+            </svg>"""
+        )
+    elif tex_mode == "arch_grid":
+        parts.append('<div class="tex-arch-grid" data-layout-ignore></div>')
+    elif tex_mode == "micro_mesh":
+        parts.append('<div class="tex-micro-mesh" data-layout-ignore></div>')
+
+    if not theme.get("is_dark", False) and tex_mode != "arch_grid":
         parts.append(
             f"""
             <svg id="{comp_id}-csph" class="chrome-sphere" width="230" height="230" viewBox="0 0 100 100" data-layout-ignore>
@@ -1917,13 +2045,13 @@ def tpl_compounding_dual(beat: dict, theme: dict, broll_src: str | None = None) 
     t_comp = find_any_word_start(beat, ("compounding", "alive", "needs"), max(1.6, dur * 0.52))
     draw_dur = 2.00 if is_obs else max(1.9, min(dur - 0.55, t_comp + 0.85) - t_curve)
     title_html = format_headline_accent(beat["onScreen"] or "Keep *Compounding* Alive", "accent-green", th)
-    card_bg = "#131822" if is_obs else "#FFFFFF"
-    card_border = th.get("border", "1px solid rgba(255,255,255,0.08)") if is_obs else "none"
-    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 30px 80px rgba(16,185,129,0.22)")
-    ok_bg = "rgba(34,197,94,0.14)" if is_obs else "#ECFDF5"
-    ok_col = "#4ADE80" if is_obs else "#047857"
-    err_bg = "rgba(239,68,68,0.14)" if is_obs else "#FEE2E2"
-    err_col = "#FCA5A5" if is_obs else "#DC2626"
+    card_bg = th.get("surface_bg", "#151B28") if is_obs else th.get("surface_bg", "#FFFFFF")
+    card_border = th.get("border", "1px solid rgba(255,255,255,0.08)")
+    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 24px 64px rgba(15,23,42,0.10)")
+    ok_bg = th.get("ok_bg", "rgba(34,197,94,0.14)" if is_obs else "#ECFDF5")
+    ok_col = th.get("ok_text", "#4ADE80" if is_obs else "#15803D")
+    err_bg = th.get("err_bg", "rgba(229,72,77,0.14)" if is_obs else "#FEE2E2")
+    err_col = th.get("err_text", "#F87171" if is_obs else "#DC2626")
     style = f"""
       .dc-card {{
         width: 920px;
@@ -1987,15 +2115,15 @@ def tpl_pitch_whatsapp(beat: dict, theme: dict, broll_src: str | None = None) ->
     t_follow = find_any_word_start(beat, ("follow", "right", "inside"), 1.55)
     t_wa = find_any_word_start(beat, ("whatsapp", "crm", "built-in"), max(t_follow + 0.45, 2.35))
     title_html = format_headline_accent(beat["onScreen"] or "AI Pitch Decks + *WhatsApp CRM*", "accent-green", th)
-    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 30px 76px rgba(15,23,42,0.22)")
-    deck_bg = "#1A2130" if is_obs else "#FFFFFF"
-    deck_border = "1px solid rgba(255,255,255,0.08)" if is_obs else "none"
-    deck_title_col = "#F4F6FA" if is_obs else "#0F172A"
-    deck_sub_col = "#94A3B8" if is_obs else "#475569"
-    badge_bg = "rgba(200,169,106,0.16)" if is_obs else "#EFF6FF"
-    badge_col = "#C8A96A" if is_obs else "#2563EB"
-    wa_bg = "#131822" if is_obs else "#0F172A"
-    wa_border = "1px solid rgba(200,169,106,0.35)" if is_obs else "1.5px solid rgba(16,185,129,0.45)"
+    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 24px 64px rgba(15,23,42,0.12)")
+    deck_bg = th.get("surface_alt", "#111622") if is_obs else th.get("surface_bg", "#FFFFFF")
+    deck_border = th.get("border", "1px solid rgba(255,255,255,0.08)")
+    deck_title_col = th.get("text_main", "#F4F6FA" if is_obs else "#0F172A")
+    deck_sub_col = th.get("text_sub", "#9CA8BC" if is_obs else "#475569")
+    badge_bg = f"rgba(13,148,136,0.12)" if th.get("id") == "ivory_advisory" else ("rgba(200,169,106,0.16)" if is_obs else "#EFF6FF")
+    badge_col = th.get("accent_ai", "#0D9488") if th.get("id") == "ivory_advisory" else (th.get("accent", "#C8A96A") if is_obs else "#2563EB")
+    wa_bg = th.get("surface_bg", "#151B28") if is_obs else "#0F172A"
+    wa_border = th.get("border_accent", "1px solid rgba(200,169,106,0.35)") if is_obs else "1.5px solid rgba(16,185,129,0.45)"
     style = f"""
       .pw-wrap {{ width: 920px; display: flex; flex-direction: column; gap: 20px; }}
       .pw-deck {{
@@ -2111,24 +2239,24 @@ def tpl_whitelabel_brand(beat: dict, theme: dict, broll_src: str | None = None) 
     t_cta_early = max(0.85, min(dur - 2.65, 2.70))
     raw_screen = (beat["onScreen"] or "Your Brand → *wylth.com*").replace("->", "→")
     title_html = format_headline_accent(raw_screen, "accent-blue", th)
-    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 30px 76px rgba(37,99,235,0.24)")
-    app_bg = "#131822" if is_obs else "#FFFFFF"
-    app_border = "1px solid rgba(255,255,255,0.08)" if is_obs else "none"
-    head_div = "1px solid rgba(255,255,255,0.08)" if is_obs else "2px solid #F1F5F9"
-    logo_bg = "#1A2130" if is_obs else "#0F172A"
-    logo_col = "#C8A96A" if is_obs else "#38BDF8"
-    dom_col = "#F4F6FA" if is_obs else "#475569"
-    wl_bg = "rgba(34,197,94,0.14)" if is_obs else "#ECFDF5"
-    wl_col = "#4ADE80" if is_obs else "#047857"
-    tile_bg = "#1A2130" if is_obs else "#F8FAFC"
-    tile_col = "#F4F6FA" if is_obs else "#0F172A"
-    lamf_bg = "#C8A96A" if is_obs else "#D9FF3F"
-    lamf_col = "#0B0E14" if is_obs else "#111111"
-    cta_bg = "#131822" if is_obs else "#FFFFFF"
-    cta_border = "1px solid rgba(200,169,106,0.35)" if is_obs else "none"
-    cta_url_col = "#F4F6FA" if is_obs else "#0F172A"
-    cta_btn_bg = "#C8A96A" if is_obs else "linear-gradient(120deg, #2563EB 0%, #10B981 100%)"
-    cta_btn_col = "#0B0E14" if is_obs else "#FFFFFF"
+    card_shadow = css_slab(12) if th.get("is_editorial") else ("0 24px 64px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)" if is_obs else "0 24px 64px rgba(15,23,42,0.12)")
+    app_bg = th.get("surface_bg", "#151B28") if is_obs else th.get("surface_bg", "#FFFFFF")
+    app_border = th.get("border", "1px solid rgba(255,255,255,0.08)")
+    head_div = "1px solid rgba(255,255,255,0.08)" if is_obs else "1px solid #E2E0D8"
+    logo_bg = th.get("surface_alt", "#111622") if is_obs else "#0F172A"
+    logo_col = th.get("accent", "#C8A96A") if is_obs else "#FCFBF9"
+    dom_col = th.get("text_main", "#F4F6FA") if is_obs else "#475569"
+    wl_bg = th.get("ok_bg", "rgba(34,197,94,0.14)" if is_obs else "#ECFDF5")
+    wl_col = th.get("ok_text", "#4ADE80" if is_obs else "#15803D")
+    tile_bg = th.get("surface_alt", "#111622") if is_obs else "#F1F5F9"
+    tile_col = th.get("text_main", "#F4F6FA") if is_obs else "#0F172A"
+    lamf_bg = th.get("cta_bg", "#C8A96A" if is_obs else "#0F4C81")
+    lamf_col = th.get("cta_text", "#0B0E14" if is_obs else "#FCFBF9")
+    cta_bg = th.get("surface_bg", "#151B28") if is_obs else th.get("surface_bg", "#FFFFFF")
+    cta_border = th.get("border_accent", "1px solid rgba(200,169,106,0.35)")
+    cta_url_col = th.get("text_main", "#F4F6FA") if is_obs else "#0F172A"
+    cta_btn_bg = th.get("cta_bg", "#C8A96A" if is_obs else "#0F4C81")
+    cta_btn_col = th.get("cta_text", "#0B0E14" if is_obs else "#FCFBF9")
     style = f"""
       .wl-app {{
         width: 920px;
@@ -2344,6 +2472,48 @@ def build_captions_scene(timings: dict, theme: dict | None = None) -> str:
     return wrap_scene("captions", style, body, script, th)
 
 
+def build_progress_scene(timings: dict, theme: dict | None = None) -> str:
+    """Global 4px @y260 progress bar tracking 0 -> 100% linearly across the full reel."""
+    th = theme or TEMPLATE_THEMES["obsidian_jarvis"]
+    dur = float(timings.get("totalDurationSec", 33.0))
+    track_col = th.get("progress_track", "rgba(255,255,255,0.08)")
+    fill_bg = th.get("progress_fill", th.get("accent", "#C8A96A"))
+    return f"""<template>
+  <style>
+    * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+    .prog-track {{
+      position: absolute;
+      left: 80px;
+      top: 260px;
+      width: 920px;
+      height: 4px;
+      border-radius: 999px;
+      background: {track_col};
+      overflow: hidden;
+      pointer-events: none;
+    }}
+    .prog-fill {{
+      width: 100%;
+      height: 100%;
+      background: {fill_bg};
+      transform-origin: left center;
+      transform: scaleX(0);
+    }}
+  </style>
+  <div id="root" data-composition-id="progress" data-width="1080" data-height="1920">
+    <div class="prog-track" data-layout-ignore>
+      <div id="prog-fill" class="prog-fill"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    tl.fromTo("#prog-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {dur:.3f}, ease: "none", transformOrigin: "left center" }}, 0);
+    window.__timelines["progress"] = tl;
+  </script>
+</template>
+"""
+
+
 def sync_assets(reel_dir: Path) -> None:
     audio_dst = reel_dir / "assets" / "audio"
     wylth_dst = reel_dir / "assets" / "wylth"
@@ -2456,13 +2626,19 @@ def main() -> None:
         f'data-start="0" data-duration="{total_dur}" data-track-index="1" data-track-kind="captions" '
         f'data-width="1080" data-height="1920"></div>'
     )
+    (comp_dir / "progress.html").write_text(build_progress_scene(timings, theme), encoding="utf-8")
+    hosts_html.append(
+        f'<div id="progress" data-composition-id="progress" data-composition-src="compositions/progress.html" '
+        f'data-start="0" data-duration="{total_dur}" data-track-index="5" '
+        f'data-width="1080" data-height="1920"></div>'
+    )
 
     index_html = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@500;700&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Mukta:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
@@ -2474,7 +2650,7 @@ def main() -> None:
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: {theme['canvas_bg']};
+        background: {theme.get('html_bg', theme['canvas_bg'])};
         font-family: 'Inter', 'Mukta', sans-serif;
       }}
     </style>
